@@ -428,18 +428,6 @@ export const archive: ArchiveItem[] = [
     repo: 'https://github.com/Jas-thinks/CHAT-Application',
   },
   {
-    title: 'Interview Question Bank',
-    kind: 'Dataset + timed quiz · live',
-    note: 'A 40-bank question library with a timed 20-question practice app, deployed as a static site.',
-    highlights: [
-      '40 JSON question banks across DSA, OS, DBMS, SQL, networks, aptitude, system design, ML, DL and GenAI, with easy/medium/hard/MNC/interview levels.',
-      'The browser app samples 20 random questions, runs a per-level countdown and stores study streaks in localStorage.',
-    ],
-    stack: ['JavaScript', 'JSON'],
-    repo: 'https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT',
-    demo: 'https://stt-site.vercel.app/Code/',
-  },
-  {
     title: 'Bunty Ki Tapree',
     kind: 'Website · local business · live',
     note: 'Next.js 16 + Supabase site for a local chai stall: menu, deals, jobs, reviews and admin forms. Live, though the Supabase dataset is currently empty.',

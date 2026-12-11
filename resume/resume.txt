@@ -27,12 +27,12 @@ Live Demo | GitHub
   VM and an x86-64 backend; the SQL engine matched SQLite on 4,910 queries.
 • The live deployment runs the native compiler behind a serverless API with compile, execute and step-debug endpoints;
   differential fuzzing agrees across 1,000 programs.
-STT Question Bank                                                                              Timed interview practice
-Live Demo | GitHub
-• Built a timed interview-practice app over 40 JSON question banks covering DSA, OS, DBMS, SQL, networks, system
-  design, ML, DL and GenAI.
-• Samples 20 random questions, applies per-level countdowns and persists study streaks in browser storage; deployed as
-  a static web application.
+Nexora                                                                               Distributed backend and AI mentor
+GitHub
+• Architected 3 FastAPI and 2 Next.js replicas behind nginx with PostgreSQL + pgvector, Redis, a DB-backed job
+  queue and a sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
+• Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest
+  disagreeing input, and an output-flood deadlock was fixed and regression-tested.
 VesselWatch                                                                                Oil-spill detection ML system
 GitHub
 • Built backend/API components for an event-driven AIS → Kafka → Transformer contrastive encoder + FAISS →

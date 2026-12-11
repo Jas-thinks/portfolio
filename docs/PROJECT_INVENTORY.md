@@ -5,9 +5,9 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 ## Summary
 
 - 17 public repositories on [github.com/Jas-thinks](https://github.com/Jas-thinks), no forks and no stars.
-- 8 featured case studies on the portfolio; 7 more in the archive; 15 project repositories in total (the other two are this portfolio and the profile README).
+- 8 featured case studies on the portfolio; 6 more presented in the archive.
 - No tracked secrets in any inspected repository. One local-only, gitignored operations file contains shared lab credentials; it is untracked and returns 404 on GitHub. It must stay local, and those shared lab credentials should be rotated after the course.
-- Five verified public project demos: **NOVA**, **Outlast Media**, **BKT**, **STT Question Bank** and the **Proximity API**, plus the portfolio itself. Everything else has no public deployment; the blockers are recorded below. No demo links were invented.
+- Four verified public project demos: **NOVA**, **Outlast Media**, **BKT** and the **Proximity API**, plus the portfolio itself. Everything else has no public deployment; the blockers are recorded below. No demo links were invented.
 
 ## Featured projects
 
@@ -30,7 +30,6 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | [`Network-Science58`](https://github.com/Jas-thinks/Network-Science58) | Python, NetworkX, scikit-learn, Power BI | Coursework network analysis across 8 snapshots | No |
 | [`SYSTEM_DESIGN-PROXIMITY-API`](https://github.com/Jas-thinks/SYSTEM_DESIGN-PROXIMITY-API) | Python, FastAPI, BFS | CS559 systems-design lab; **live** API on Vercel | No |
 | [`CHAT-Application`](https://github.com/Jas-thinks/CHAT-Application) | Flask-SocketIO, SQLite, Fernet | Real-time encrypted group chat | No |
-| [`STT_END_SEMESTER_PROJECT`](https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT) | JavaScript, JSON | 40-bank timed quiz; **live** static deployment | No |
 | [`BKT`](https://github.com/Jas-thinks/BKT) | Next.js 16, React 19, Supabase, Tailwind | Supabase-backed menu/deals/jobs/reviews; **live**, dataset currently empty | No |
 | [`Outlast-Media`](https://github.com/Jas-thinks/Outlast-Media) | React 19, TypeScript, Vite, TanStack Query, Zustand | Agency marketing site; **live** on Vercel | No |
 
@@ -41,7 +40,6 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | NOVA | **Live** — https://nova-compiler-psi.vercel.app | `/api/health` returns `compiler_found: true`; `/api/compile` executed the arithmetic example and returned baseline + optimized output |
 | Outlast Media | **Live** — https://outlast-media.vercel.app | 200, correct title and React assets; waitlist falls back to a simulated service without `VITE_API_BASE_URL` |
 | BKT | **Live** — https://bkt-public.vercel.app | Next.js build with Supabase env vars configured in Vercel; page renders, but Supabase tables are empty. Cold starts can take ~25–30 s |
-| STT Question Bank | **Live** — https://stt-site.vercel.app/Code/ | Browser test selected DSA/Easy and loaded 20 questions; all JSON banks return 200 |
 | Proximity API | **Live** — https://proximity-api-ashy.vercel.app/docs | `/health` returns 10,000 locations; `/search` returned ranked IDs |
 | Portfolio | **Live** — https://jas-thinks.github.io/portfolio/ | GitHub Pages; HTTP 200, assets and resume verified |
 | OpenCS Labs | No public URL | 12 hosts (or Kubernetes), PostgreSQL, JupyterHub, persistent storage, nginx; verified on the IIT Bhilai intranet only |
@@ -58,19 +56,18 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 - NOVA was labelled "Private repository" on the portfolio. It is public as `nova-compiler`; the link and label were fixed.
 - OpenCS Labs and VesselWatch were only in the archive. Both are now featured; OpenCS leads.
 - The CP snapshot was from 20 Nov. It was refreshed to 11 Dec with per-platform dates.
-- The project count changed from 6 featured + 9 archive to 8 featured + 7 archive (15 project repositories total).
+- The project count changed to 8 featured projects and 6 in the archive.
 - The GitHub profile README called NOVA private, linked the portfolio source instead of the live site, and listed OpenCS last. It now leads with OpenCS, links the live portfolio and resume, and uses the 11 Dec CP figures.
 - Deployment audit found live Vercel projects not exposed by GitHub homepage fields: NOVA (serverless compiler API) and Outlast Media. Both are linked as Live Demo actions. BKT was initially protected by Vercel Authentication; a new public deployment now exists.
-- Deployed three more projects on free Vercel tiers: Proximity API (FastAPI service), STT question bank (static quiz) and BKT (public Next.js deployment with Supabase env vars). All were tested; BKT's dataset is empty.
+- Deployed two more projects on free Vercel tiers: Proximity API (FastAPI service) and BKT (public Next.js deployment with Supabase env vars). Both were tested; BKT's dataset is empty.
 
 ## Requested projects not found
 
 - **Webboard**: no public or private repository, local source tree, or GitHub code match exists. It was not added; adding it would require inventing a project.
-- **Speech-to-Text (STT)**: the only repository named STT is `STT_END_SEMESTER_PROJECT`, a Software Tools & Techniques interview question bank, not an ASR system. It is included in the archive as a live quiz, not as a speech project.
 
 ## Resume selection
 
-The resume uses five projects: **OpenCS Labs, QubitX, NOVA, STT Question Bank and VesselWatch**. Webboard was requested but has no repository or source anywhere, so NOVA occupies that slot explicitly rather than inventing a project. The only STT repository is the Software Tools & Techniques interview question bank, not an ASR system; it is presented under that real name. NOVA and the STT question bank have verified public demos; the other three list GitHub because their full stacks need infrastructure that is not free-feasible.
+The resume uses five projects: **OpenCS Labs, QubitX, NOVA, Nexora and VesselWatch**. Webboard was requested but has no repository or source anywhere, so NOVA occupies that slot explicitly rather than inventing a project. NOVA is the only resume project with a verified public demo; the others list GitHub because their full stacks need infrastructure that is not free-feasible.
 
 ## Claims deliberately not made
 

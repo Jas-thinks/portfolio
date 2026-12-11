@@ -2,7 +2,7 @@
 
 Personal portfolio of Jaswinder Singh, a Computer Science undergraduate at IIT Bhilai.
 
-A single-page site with a continuously animated WebGL aurora background, an editorial layout, eight project case studies, five verified live demos and an engineering-decisions section. Project descriptions come from the actual repositories, including what is not finished.
+A single-page site with a continuously animated WebGL aurora background, an editorial layout, eight project case studies, four verified live demos and an engineering-decisions section. Project descriptions come from the actual repositories, including what is not finished.
 
 **Live:** https://jas-thinks.github.io/portfolio/
 
@@ -11,7 +11,7 @@ React 19 · TypeScript · Vite · Tailwind CSS 4 · Framer Motion · Lucide icon
 
 ## Highlights
 - **OpenCS Labs first**: the 12-host teaching platform (nginx, 3 FastAPI replicas, 4 JupyterHub nodes, PostgreSQL) leads the project list, with architecture, contribution, verified results and honest limits.
-- **Live demos only where verified**: NOVA, Outlast Media, BKT, the STT question-bank quiz and the Proximity API open in a new tab. Projects without a public deployment show why instead of a dead link.
+- **Live demos only where verified**: NOVA, Outlast Media, BKT and the Proximity API open in a new tab. Projects without a public deployment show why instead of a dead link.
 - **Three engineering bullets per featured project**: specific architecture, algorithms, limits and measured results; the archive uses two or three and marks deployments explicitly.
 - **Architecture diagrams** for OpenCS Labs, QubitX, VesselWatch, Nexora, NOVA, Gearbox and AI Pond, drawn as data-driven SVG.
 - **Engineering case studies** (`src/components/Systems.tsx`): sandbox isolation, a drained-pipe deadlock, a database-level booking invariant, and an evaluation that reports its own failures.
@@ -38,14 +38,13 @@ Verified project deployments (11 Dec 2026):
 | NOVA | https://nova-compiler-psi.vercel.app | React studio + serverless API; `/api/health` reports the native `novac` compiler present, and `/api/compile` was verified with a real program |
 | Outlast Media | https://outlast-media.vercel.app | React 19 SPA on Vercel; waitlist uses a simulated endpoint when no backend URL is configured |
 | BKT | https://bkt-public.vercel.app | Next.js 16 + Supabase deployment; renders correctly, but the Supabase tables currently have no rows. Cold starts can take ~25–30 s |
-| STT Question Bank | https://stt-site.vercel.app/Code/ | Static timed quiz; 40 JSON banks, 20 random questions, streak tracking |
 | Proximity API | https://proximity-api-ashy.vercel.app/docs | FastAPI on Vercel; `/health` reports 10,000 locations and `/search` returns ranked IDs |
 | Portfolio | https://jas-thinks.github.io/portfolio/ | GitHub Pages |
 
 OpenCS Labs, QubitX, VesselWatch and Nexora have no public deployment; their case studies state the exact infrastructure each one needs.
 
 ## Resume
-The resume is a one-page, ATS-friendly PDF with clickable project and documentation links. It selects OpenCS Labs, QubitX, NOVA, the STT question bank and VesselWatch. Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
+The resume is a one-page, ATS-friendly PDF with clickable project and documentation links. It selects OpenCS Labs, QubitX, NOVA, Nexora and VesselWatch. Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
 
 | File | Purpose |
 |---|---|
@@ -66,7 +65,7 @@ cp resume.pdf ../public/resume.pdf
 ## Content provenance
 - Competitive-programming figures were read on 11 Dec 2026 from the Codeforces API, LeetCode GraphQL and the CodeChef profile page. CodeChef rating is a 20 Nov 2026 snapshot; its solved count was confirmed on 11 Dec.
 - Project claims come from each repository's README, docs and recorded results. The `honest` field in `src/data/projects.ts` records what is not done or not verified.
-- Live links were verified on 11 Dec 2026 with HTTP requests and browser checks. NOVA's compile/execute API, the Proximity search endpoint, the STT 20-question quiz and Outlast/BKT hydration were tested directly.
+- Live links were verified on 11 Dec 2026 with HTTP requests and browser checks. NOVA's compile/execute API, the Proximity search endpoint, and Outlast/BKT hydration were tested directly.
 - BKT is public but its Supabase dataset is empty, so the site shows no menu/deal rows. This is stated instead of implying populated data.
 - VesselWatch is a team project. The backend contribution is user-reported: the shared repository's commits are attributed to teammates because the team pair-programmed on shared laptops.
 - No invented metrics, users, ratings, deployments or awards. Demo links are shown only when a real public URL exists.
