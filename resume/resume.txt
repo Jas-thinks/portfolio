@@ -2,6 +2,7 @@
                         B.Tech Computer Science and Engineering | IIT Bhilai | 2023–2027
                                  Email | +91 98551 39699 | Portfolio | GitHub | LinkedIn
                                            Codeforces | LeetCode | CodeChef
+                              Live Demos: NOVA | Proximity API | BKT | Outlast Media
 
 PROFESSIONAL SUMMARY
 
@@ -27,7 +28,7 @@ Live Demo | GitHub
   VM and an x86-64 backend; the SQL engine matched SQLite on 4,910 queries.
 • The live deployment runs the native compiler behind a serverless API with compile, execute and step-debug endpoints;
   differential fuzzing agrees across 1,000 programs.
-Nexora                                                                               Distributed backend and AI mentor
+Nexora                                                                            Distributed backend and AI mentor
 GitHub
 • Architected 3 FastAPI and 2 Next.js replicas behind nginx with PostgreSQL + pgvector, Redis, a DB-backed job
   queue and a sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.

@@ -44,7 +44,7 @@ Verified project deployments (11 Dec 2026):
 OpenCS Labs, QubitX, VesselWatch and Nexora have no public deployment; their case studies state the exact infrastructure each one needs.
 
 ## Resume
-The resume is a one-page, ATS-friendly PDF with clickable project and documentation links. It selects OpenCS Labs, QubitX, NOVA, Nexora and VesselWatch. Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
+The resume is a one-page, ATS-friendly PDF with clickable project and documentation links. It selects OpenCS Labs, QubitX, NOVA, Nexora and VesselWatch, and links the four verified live deployments: NOVA, Proximity API, BKT and Outlast Media. Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
 
 | File | Purpose |
 |---|---|
