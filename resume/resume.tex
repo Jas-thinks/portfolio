@@ -56,7 +56,7 @@ B.Tech in Computer Science and Engineering \hfill Bhilai, India\\
 \begin{itemize}
   \item Deployed a 12-host native topology without Kubernetes or Docker on the hosts: nginx frontend and load balancer, 3 Uvicorn/FastAPI replicas, 4 JupyterHub nodes, and PostgreSQL 16.
   \item Wrote OpenCSLocalSpawner (isolated per-user homes without OS accounts) and content-addressed notebook snapshots with interval autosave; a stale base version returns 409 instead of overwriting.
-  \item Built rubric grading with append-only revisions and a fail-closed isolated grader: network-less container or Kubernetes Job, capabilities dropped, read-only root, CPU/memory/PID limits.
+  \item Built rubric grading with append-only revisions and a fail-closed isolated grader: network-less Docker with dropped capabilities and CPU/memory/PID limits, or a hardened Kubernetes Job in a default-deny namespace.
   \item Added a DB outbox with an in-process async worker (retry/backoff) for grade notifications and autosave pruning; CI runs 15 backend test modules.
 \end{itemize}
 
@@ -78,7 +78,7 @@ B.Tech in Computer Science and Engineering \hfill Bhilai, India\\
   \item Built a Bayesian knowledge-tracing mastery model, a hint-ladder mentor, a daily-challenge holdout and a stress tester; documented that the stack is not yet deployed to a real VM and that hosted-LLM quality is unverified.
 \end{itemize}
 
-\project{NOVA --- Compiler and SQL engine}{C++17, x86-64, FastAPI, React}{Solo project. \href{https://github.com/Jas-thinks/nova-compiler}{github.com/Jas-thinks/nova-compiler}}
+\project{NOVA --- Compiler and SQL engine}{C++17, x86-64, FastAPI, React}{Solo project. Live: \href{https://nova-compiler-psi.vercel.app}{nova-compiler-psi.vercel.app} · \href{https://github.com/Jas-thinks/nova-compiler}{github.com/Jas-thinks/nova-compiler}}
 \begin{itemize}
   \item Built a canonical LR(1) parser (432 states, 0 conflicts), three-address IR/CFG/SSA, seven optimization passes, a bytecode VM and an x86-64 backend; differential fuzzing agrees on 1,000 programs and the SQL engine matched SQLite on 4,910 queries.
 \end{itemize}

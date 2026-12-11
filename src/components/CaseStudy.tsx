@@ -81,6 +81,7 @@ export default function CaseStudy({ project, onClose }: { project: Project | nul
               <Visual kind={project.visual} />
             </div>
 
+            <Block title="Overview"><p className="text-silver leading-relaxed">{project.summary}</p></Block>
             <Block title="The problem"><p className="text-silver leading-relaxed">{project.problem}</p></Block>
             <Block title="Architecture"><p className="text-silver leading-relaxed">{project.architecture}</p></Block>
             <Block title="What I built">

@@ -6,7 +6,7 @@ const decisions = [
     no: '01',
     system: 'OpenCS Labs',
     title: 'Untrusted code never runs in the API process',
-    body: 'Practice submissions execute in a short-lived container with no network, all capabilities dropped, a read-only root and PID/CPU/memory limits — or in a Kubernetes Job inside a default-deny namespace. If no sandbox is available, the endpoint returns an error instead of an invented pass.',
+    body: 'Practice submissions execute in a short-lived container with no network, all capabilities dropped and CPU/memory/PID limits — or in a Kubernetes Job with a read-only root inside a default-deny namespace. If no sandbox is available, the endpoint returns an error instead of an invented pass.',
     tradeoff: 'Heavier per submission, and two execution strategies must keep one contract.',
     evidence: 'backend/app/integrations/grader.py · infrastructure/kubernetes/grading-namespace.yaml',
   },

@@ -6,6 +6,7 @@ export type Project = {
   title: string
   kicker: string
   summary: string
+  highlights: string[]
   visual: VisualKind
   stack: string[]
   repo?: string // omitted when the repository is private
@@ -33,6 +34,11 @@ export const projects: Project[] = [
     kicker: 'A multi-node teaching platform with isolated, persistent notebooks',
     summary:
       'Data Science courses run on real Jupyter notebooks. Three FastAPI replicas sit behind nginx, four JupyterHub nodes spawn per-student servers, and student code is graded in a sandbox that never touches the API process.',
+    highlights: [
+      'Native 12-host topology: nginx frontend + load balancer, 3 Uvicorn/FastAPI replicas, 4 JupyterHub nodes with a custom per-user spawner, and PostgreSQL 16.',
+      'Content-addressed notebook snapshots (SHA-256 + gzip) with interval autosave and optimistic concurrency: a stale write gets 409, never a silent overwrite.',
+      'Fail-closed grading runs student code outside the API — network-less Docker with dropped capabilities and CPU/memory/PID limits, or a hardened Kubernetes Job with a read-only root in a default-deny namespace; a DB outbox drives notifications.',
+    ],
     visual: 'opencs',
     stack: ['FastAPI', 'React', 'JupyterHub', 'PostgreSQL', 'Nginx', 'Docker', 'GitHub Actions'],
     repo: 'https://github.com/Jas-thinks/opencs-labs',
@@ -48,7 +54,7 @@ export const projects: Project[] = [
       'Native 12-host deployment with no Docker or systemd on the hosts: nginx frontend and load balancer, 3 Uvicorn backends, 4 JupyterHub nodes, PostgreSQL, PID-supervised processes and mapped-port routing.',
       'OpenCSLocalSpawner, a LocalProcessSpawner subclass that gives each Hub user an isolated home without creating an OS account per student.',
       'Content-addressed notebook snapshots (canonical JSON → SHA-256 → gzip) plus interval autosave with optimistic concurrency: a stale base version returns 409 instead of overwriting.',
-      'Rubric-based grading with append-only revisions, automated checks, and an isolated grader that drops capabilities, removes the network, pins CPU/memory and uses a read-only root. If no sandbox is available the API fails explicitly.',
+      'Rubric-based grading with append-only revisions, automated checks, and an isolated grader that drops capabilities, removes the network and pins CPU/memory (plus a read-only root and default-deny namespace on the Kubernetes path). If no sandbox is available the API fails explicitly.',
       'A DB outbox with an in-process asyncio worker (retry/backoff) for grade notifications, autosave pruning and idle-session cleanup, so no Redis or Celery is required.',
     ],
     interesting: [
@@ -73,6 +79,11 @@ export const projects: Project[] = [
     kicker: 'A natural-language tutor for quantum computing',
     summary:
       'Build circuits visually, run them on three simulators, and talk to a tutor whose every NLP component has a dataset, a baseline, metrics and an ablation — including the results that are weak.',
+    highlights: [
+      'Hybrid dense + full-text retrieval with RRF and cross-encoder reranking: MRR@10 0.796 and Recall@5 0.873 on 104 questions, plus an out-of-scope decline gate.',
+      'Cascade intent router (macro-F1 0.963) and T5 / Qwen-LoRA text-to-circuit parsers (0.680 / 0.660 execution accuracy) behind a one-repair LLM fallback.',
+      'NLI faithfulness checks flagged 69% of cited claims; Socratic hints held a 0% leak rate across 54 hints; `make eval` reproduces every baseline and ablation.',
+    ],
     visual: 'qubitx',
     stack: ['PyTorch', 'Transformers', 'pgvector', 'FastAPI', 'React', 'Qiskit · PennyLane · Cirq'],
     repo: 'https://github.com/Jas-thinks/QubitX',
@@ -114,6 +125,11 @@ export const projects: Project[] = [
     kicker: 'Oil-spill detection from AIS anomalies and Sentinel-1 SAR',
     summary:
       'A four-person B.Tech project that fuses live vessel traffic with satellite radar: Kafka carries AIS positions, a contrastive encoder flags suspicious tracks, and Airflow triggers Sentinel-1 validation with YOLOv8.',
+    highlights: [
+      'Event-driven AIS pipeline: WebSocket ingestion → Kafka → Transformer contrastive encoder + FAISS memory bank → anomaly events → Kafka SAR triggers.',
+      'Trigger bridge applies score, geofence and cooldown rules before an Airflow DAG searches/downloads Sentinel-1 imagery and runs YOLOv8 inference.',
+      'Incidents follow explicit PROCESSING → VERIFIED / FAILED states across FastAPI services and a Next.js dashboard; backend scope is user-reported because the team used shared laptops.',
+    ],
     visual: 'vessel',
     stack: ['Kafka', 'Airflow', 'PyTorch', 'YOLOv8', 'FAISS', 'FastAPI', 'Next.js'],
     repo: 'https://github.com/Jas-thinks/oil-spill-detection',
@@ -151,6 +167,11 @@ export const projects: Project[] = [
     kicker: 'AI mentor for DSA, competitive programming and system design',
     summary:
       'Builds a model of what you know from your real submissions, then tells you what to practise next, why, and how to get unstuck without handing over the answer.',
+    highlights: [
+      '3 FastAPI + 2 Next.js replicas behind nginx, backed by PostgreSQL + pgvector, Redis and a DB-backed job queue; CI/CD ships GHCR images with a smoke test and rollback.',
+      'Bayesian knowledge tracing over problem patterns drives daily challenges and revision, with a disclosed holdout against a rating-matched baseline.',
+      'Network-less sandbox executor and stress tester find the smallest input where a solution and brute force disagree; an output-flood deadlock is fixed and regression-tested.',
+    ],
     visual: 'nexora',
     stack: ['FastAPI', 'Next.js', 'Postgres + pgvector', 'Redis', 'Docker', 'GitHub Actions'],
     repo: 'https://github.com/Jas-thinks/nexora',
@@ -191,12 +212,18 @@ export const projects: Project[] = [
     kicker: 'Two compilers, one native backend, one studio',
     summary:
       'A statically typed language compiled through an LR(1) parser, SSA analyses and an optimizer down to a VM and x86-64, plus a SQL compiler. Verified by differential fuzzing against independent oracles.',
+    highlights: [
+      'Hand-written lexer + canonical LR(1) parser generator (432 states, 0 conflicts), three-address IR, CFG/dominators/liveness, pruned SSA and seven optimization passes.',
+      'Bytecode VM with a time-travel debugger and an x86-64 backend; differential fuzzing agrees across four execution paths on 1,000 programs, and the SQL engine matched SQLite on 4,910 queries.',
+      'The live deployment bundles the native `novac` compiler behind a serverless API with compile, execute and step-debug endpoints, capped at 64 KiB source and 10 s compile time.',
+    ],
     visual: 'nova',
     stack: ['C++17', 'x86-64', 'FastAPI', 'React', 'TypeScript', 'LSP'],
     repo: 'https://github.com/Jas-thinks/nova-compiler',
+    demo: 'https://nova-compiler-psi.vercel.app',
     role: 'Solo project',
     contribution: 'Solo: lexer, parser generator, IR/SSA, optimizations, VM, x86-64 backend, SQL engine and studio.',
-    status: 'CI green on GitHub Actions',
+    status: 'Live demo · CI green on GitHub Actions',
     problem:
       'Compilers are easy to get subtly wrong. I wanted to build the whole pipeline and prove each stage correct, not just make examples run.',
     architecture:
@@ -218,7 +245,6 @@ export const projects: Project[] = [
       'SQL differential testing: 4,910 random queries matched SQLite.',
       'Measured: native fib(35) ≈ 12× faster than CPython; inlining made a hot loop 2.2× faster.',
     ],
-    demoNote: 'The studio is not publicly hosted; the repository includes the build and run instructions.',
     explore: 'The screenshot is the Optimization Lab. Each number in it is measured from a real run of the compiler.',
     honest:
       'The native backend targets x86-64 only. Benchmark numbers come from the project own harness, not an external suite.',
@@ -230,6 +256,11 @@ export const projects: Project[] = [
     kicker: 'Poisoning a code-summarization model, and trying to catch it',
     summary:
       'B.Tech research project on adversarial backdoors in neural code models: injecting triggers, measuring attack success, and evaluating detectors.',
+    highlights: [
+      'Reproduced a trigger attack on CodeT5 at 5/10/20% poison budgets: attack success rose 65.4% → 75.7% → 97.8% with fixed seed, test set and decoding.',
+      'Extended to UniXcoder with clean and poisoned victims plus two detectors: spectral signature (ROC AUC 0.49) and OAS-shrinkage Mahalanobis (21.6% recall at 6% FPR).',
+      'Streamlit results viewer and an independent verifier recompute headline metrics from recorded artifacts; every result is single-seed and labelled as such.',
+    ],
     visual: 'backdoor',
     stack: ['Python', 'PyTorch', 'CodeT5', 'UniXcoder', 'Streamlit'],
     repo: 'https://github.com/Jas-thinks/lstm-code-backdoor-detection',
@@ -266,6 +297,11 @@ export const projects: Project[] = [
     kicker: 'Peer-to-peer camera-gear rental, built as a distributed system',
     summary:
       'A rental marketplace where correctness under concurrency is the point: no double bookings, safe retries and reliable events.',
+    highlights: [
+      'PostgreSQL GiST exclusion constraint on (equipment, daterange) rejects overlapping bookings at the database layer, removing the read-then-write race.',
+      'Redis idempotency claims backed by a unique Postgres key; a transactional outbox and SKIP LOCKED relay publish to SQS with a dead-letter queue and alarm.',
+      'Redis Lua rate limiter and cache-aside with single-flight; Terraform defines the AWS stack, with in-memory Redis/SQS fallbacks for local tests.',
+    ],
     visual: 'gearbox',
     stack: ['Next.js', 'TypeScript', 'Postgres', 'Redis', 'SQS', 'Terraform'],
     repo: 'https://github.com/Jas-thinks/gearbox',
@@ -300,6 +336,11 @@ export const projects: Project[] = [
     kicker: 'Geospatial decision support for village pond planning',
     summary:
       'Ranks candidate pond sites from terrain and hydrology: priority-flood sink filling, D8 flow, catchments, runoff, land exclusions and TOPSIS scoring.',
+    highlights: [
+      'Terrain pipeline: priority-flood sink filling → D8 flow direction/accumulation → reverse-BFS catchment delineation from GeoTIFF DEMs or KML contour interpolation.',
+      'Combines OpenStreetMap exclusions, beneficiary proximity and five weighted factors via TOPSIS, returning a spatially diversified top-N instead of clustered sites.',
+      'FastAPI + Leaflet decision support; missing factors are dropped and weights renormalised, and ranking accuracy is explicitly unvalidated until field data exists.',
+    ],
     visual: 'pond',
     stack: ['Python', 'FastAPI', 'Leaflet', 'OpenStreetMap', 'DEM / GeoTIFF'],
     repo: 'https://github.com/Jas-thinks/AI-POND-RECOMMENDATION',
@@ -332,8 +373,10 @@ export type ArchiveItem = {
   title: string
   kind: string
   note: string
+  highlights: string[]
   stack: string[]
   repo: string
+  demo?: string
   team?: boolean
 }
 
@@ -343,6 +386,10 @@ export const archive: ArchiveItem[] = [
     title: 'Interview Prep Platform',
     kind: 'Full-stack web app',
     note: 'Judged multi-language code workspace with hidden tests, SM-2 spaced repetition, XP leaderboard, 4,375-question bank and a DSA visualizer.',
+    highlights: [
+      'Judge0 executes C++17, Python, Java, JavaScript, C and TypeScript against visible + hidden tests; hidden data never reaches the browser.',
+      'SM-2 spaced repetition and placement-readiness scoring with documented weights, backed by a 4,375-question bank across 10 topics.',
+    ],
     stack: ['React 19', 'Express', 'MongoDB', 'Judge0', 'Monaco'],
     repo: 'https://github.com/Jas-thinks/interview-prep-platform',
   },
@@ -350,6 +397,10 @@ export const archive: ArchiveItem[] = [
     title: 'Global Migration Networks',
     kind: 'Network science · coursework',
     note: 'Countries as nodes, migrant stocks as weighted edges across 8 snapshots (1990–2024): centrality, community detection and regression.',
+    highlights: [
+      'Models countries as weighted nodes and migrant stocks as edges across 8 snapshots (1990–2024), computing centrality and community structure with NetworkX.',
+      'Regression analysis in scikit-learn with a Power BI dashboard for the final write-up.',
+    ],
     stack: ['Python', 'NetworkX', 'scikit-learn', 'Power BI'],
     repo: 'https://github.com/Jas-thinks/Network-Science58',
   },
@@ -357,6 +408,10 @@ export const archive: ArchiveItem[] = [
     title: 'Proximity Search API',
     kind: 'CS559 lab · systems design',
     note: 'Radius-based eligibility, category filtering and BFS road-distance ranking behind a FastAPI service.',
+    highlights: [
+      'FastAPI endpoint filters candidate locations by radius and category before ranking.',
+      'BFS over the road graph ranks by travel distance rather than straight-line distance; built for the CS559 systems-design lab.',
+    ],
     stack: ['Python', 'FastAPI', 'BFS'],
     repo: 'https://github.com/Jas-thinks/SYSTEM_DESIGN-PROXIMITY-API',
   },
@@ -364,6 +419,10 @@ export const archive: ArchiveItem[] = [
     title: 'Encrypted Group Chat',
     kind: 'Real-time app',
     note: 'Real-time group chat over WebSockets with messages encrypted with Fernet and stored in SQLite.',
+    highlights: [
+      'Flask-SocketIO rooms deliver messages over persistent WebSockets.',
+      'Messages are Fernet-encrypted before being persisted in SQLite.',
+    ],
     stack: ['Flask-SocketIO', 'SQLite', 'Fernet', 'JavaScript'],
     repo: 'https://github.com/Jas-thinks/CHAT-Application',
   },
@@ -371,21 +430,35 @@ export const archive: ArchiveItem[] = [
     title: 'Interview Question Bank',
     kind: 'Dataset + web app',
     note: 'Interview questions across OS, DBMS, SQL, system design, ML, DL and GenAI as structured JSON, with a small prep web app.',
+    highlights: [
+      'Structured JSON bank spanning OS, DBMS, SQL, system design, ML, DL and GenAI.',
+      'Small JavaScript app for browsing and practising the bank.',
+    ],
     stack: ['JavaScript', 'JSON'],
     repo: 'https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT',
   },
   {
     title: 'Bunty Ki Tapree',
     kind: 'Website · local business',
-    note: 'Website for a local chai stall: menu, daily deals, community updates and an admin login. Next.js with a Vercel configuration; the old deployment URL currently does not respond.',
-    stack: ['Next.js', 'TypeScript'],
+    note: 'Website for a local chai stall: menu, daily deals, community updates and an admin login. Next.js 16 + Supabase, deployed on Vercel behind authentication.',
+    highlights: [
+      'Next.js 16 App Router server component reads menu, deals, jobs and reviews from Supabase with dynamic rendering.',
+      'Admin forms insert jobs, deals and reviews; the Vercel deployment is protected by Vercel Authentication, so no public demo is linked.',
+    ],
+    stack: ['Next.js 16', 'React 19', 'Supabase', 'Tailwind'],
     repo: 'https://github.com/Jas-thinks/BKT',
   },
   {
     title: 'Outlast Media',
-    kind: 'Website · creative agency',
-    note: 'Marketing site for a creative media agency, built as a React single-page app with Vite and configured for Vercel/Netlify. The old deployment URL returns 404.',
-    stack: ['React', 'TypeScript', 'Vite'],
+    kind: 'Website · creative agency · live',
+    note: 'Marketing site for a creative media agency, deployed on Vercel as a React 19 single-page app.',
+    highlights: [
+      'React 19 + Vite/TypeScript SPA with React Router 7; routes and below-the-fold sections are code-split with Suspense.',
+      'TanStack Query and Zustand manage async/global state; React Hook Form + Zod validate the waitlist, with a typed API client that falls back to a simulated endpoint when no backend URL is configured.',
+      'Framer Motion drives reveal transitions, pointer parallax and count-up stats; Vercel rewrites SPA routes and serves hashed assets with immutable caching.',
+    ],
+    stack: ['React 19', 'Vite', 'TypeScript', 'TanStack Query', 'Zustand', 'Framer Motion'],
     repo: 'https://github.com/Jas-thinks/Outlast-Media',
+    demo: 'https://outlast-media.vercel.app',
   },
 ]

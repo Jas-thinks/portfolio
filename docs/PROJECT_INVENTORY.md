@@ -7,7 +7,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 - 17 public repositories on [github.com/Jas-thinks](https://github.com/Jas-thinks), no forks and no stars.
 - 8 featured case studies on the portfolio; 7 more in the archive; 15 project repositories in total (the other two are this portfolio and the profile README).
 - No tracked secrets in any inspected repository. One local-only, gitignored operations file contains shared lab credentials; it is untracked and returns 404 on GitHub. It must stay local, and those shared lab credentials should be rotated after the course.
-- No project has a public live demo. The blockers are recorded per project below. No demo links were invented.
+- Two verified public project demos: **NOVA** (`https://nova-compiler-psi.vercel.app`) and **Outlast Media** (`https://outlast-media.vercel.app`). BKT is deployed but gated by Vercel Authentication. Everything else has no public deployment; the blockers are recorded below. No demo links were invented.
 
 ## Featured projects
 
@@ -17,7 +17,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | [`QubitX`](https://github.com/Jas-thinks/QubitX) | Natural-language tutor for quantum computing | 2 commits (solo), full `make eval` report with baselines and ablations, PyTorch/Transformers source | Solo | No. Needs Postgres+pgvector, Redis and local Ollama models | Yes, second |
 | [`oil-spill-detection`](https://github.com/Jas-thinks/oil-spill-detection) | VesselWatch: AIS anomaly detection + Sentinel-1 SAR validation | 68 commits by Aayush, Harsh and Krish; Kafka/Airflow/YOLOv8 pipeline documented | Backend, **user-reported**. Git has zero commits under Jaswinder's identity because the team used shared laptops | No. Needs live AIS, Kafka, Airflow, Sentinel credentials and GPU | Yes, third, with team caveat |
 | [`nexora`](https://github.com/Jas-thinks/nexora) | AI mentor for DSA, competitive programming and system design | 13 commits (solo), 3 API + 2 web replicas, CI/CD to GHCR, sandbox security tests | Solo | No. Needs a VM, Postgres+pgvector and Redis | Yes |
-| [`nova-compiler`](https://github.com/Jas-thinks/nova-compiler) | NOVA language compiler + SQL engine, VM and x86-64 backend | Public C++ repository; fuzzing and SQLite differential results documented | Solo | No. Build locally | Yes |
+| [`nova-compiler`](https://github.com/Jas-thinks/nova-compiler) | NOVA language compiler + SQL engine, VM and x86-64 backend | Public C++ repository; fuzzing and SQLite differential results documented. Vercel deployment exposes the real `novac` compiler through a serverless API | Solo | **Yes** — https://nova-compiler-psi.vercel.app | Yes |
 | [`lstm-code-backdoor-detection`](https://github.com/Jas-thinks/lstm-code-backdoor-detection) | Backdoor attacks and detectors for code models | Results recorded per run; single-seed limitations documented | Team of three; one workstream presented | No. Streamlit viewer not hosted | Yes (one project slot) |
 | [`gearbox`](https://github.com/Jas-thinks/gearbox) | Peer-to-peer camera gear rental as a distributed system | Postgres exclusion constraint, idempotency, outbox/SQS, Terraform | Solo | No. AWS-ready but not deployed | Yes |
 | [`AI-POND-RECOMMENDATION`](https://github.com/Jas-thinks/AI-POND-RECOMMENDATION) | Geospatial pond-site ranking | Priority-flood, D8, catchments, TOPSIS; validation script acknowledged as empty | Solo | No. Needs uploaded terrain data | Portfolio only |
@@ -31,19 +31,22 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | [`SYSTEM_DESIGN-PROXIMITY-API`](https://github.com/Jas-thinks/SYSTEM_DESIGN-PROXIMITY-API) | Python, FastAPI, BFS | CS559 systems-design lab | No |
 | [`CHAT-Application`](https://github.com/Jas-thinks/CHAT-Application) | Flask-SocketIO, SQLite, Fernet | Real-time encrypted group chat | No |
 | [`STT_END_SEMESTER_PROJECT`](https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT) | JavaScript, JSON | Interview question bank + prep app | No |
-| [`BKT`](https://github.com/Jas-thinks/BKT) | Next.js, TypeScript, Supabase | Local business site with a Vercel configuration; the old deployment URL does not respond | No |
-| [`Outlast-Media`](https://github.com/Jas-thinks/Outlast-Media) | React, TypeScript, Vite | Agency marketing site; Vercel/Netlify configuration present, no live deployment | No |
+| [`BKT`](https://github.com/Jas-thinks/BKT) | Next.js 16, React 19, Supabase, Tailwind | Supabase-backed menu/deals/jobs/reviews; Vercel deployment is protected by Vercel Authentication | No |
+| [`Outlast-Media`](https://github.com/Jas-thinks/Outlast-Media) | React 19, TypeScript, Vite, TanStack Query, Zustand | Agency marketing site; **live** on Vercel | No |
 
 ## Deployment blockers
 
-| Project | What a real deployment needs | Free-tier verdict |
+| Project | Status | Evidence |
 |---|---|---|
-| Portfolio | Static build | **Deployed** on GitHub Pages |
-| OpenCS Labs | 12 hosts (or a Kubernetes cluster), PostgreSQL, JupyterHub, persistent per-user storage, nginx | Not feasible free. The verified deployment is the IIT Bhilai intranet; the public site describes it and does not link a dead URL |
-| QubitX | Postgres+pgvector, Redis, Ollama models, CPU/GPU inference | Not feasible free at usable quality. A static-only demo would be misleading |
-| VesselWatch | Live AIS stream, Kafka, Airflow, Sentinel-1 credentials, GPU YOLOv8 | Not feasible free. No measured results exist to show either |
-| Nexora | Docker host or Compose VM, Postgres+pgvector, Redis, sandbox executor | Render/Vercel free tiers cannot run the full stack; no fake link |
-| Gearbox / AI Pond / others | Managed Postgres, object storage, AWS services | Terraform-defined only; deploying would create billable resources, which is out of scope |
+| NOVA | **Live** — https://nova-compiler-psi.vercel.app | `/api/health` returns `compiler_found: true`; `/api/compile` executed the arithmetic example and returned baseline + optimized output |
+| Outlast Media | **Live** — https://outlast-media.vercel.app | 200, correct title and React assets; waitlist falls back to a simulated service without `VITE_API_BASE_URL` |
+| BKT | Deployed but protected | Vercel production deployment is Ready, but the alias redirects to Vercel login; not publicly accessible |
+| Portfolio | **Live** — https://jas-thinks.github.io/portfolio/ | GitHub Pages; HTTP 200, assets and resume verified |
+| OpenCS Labs | No public URL | 12 hosts (or Kubernetes), PostgreSQL, JupyterHub, persistent storage, nginx; verified on the IIT Bhilai intranet only |
+| QubitX | No public URL | Postgres+pgvector, Redis and Ollama models; static-only would misrepresent it |
+| VesselWatch | No public URL | Live AIS, Kafka, Airflow, Sentinel-1 credentials and GPU YOLOv8 |
+| Nexora | No public URL | Docker host, Postgres+pgvector, Redis and sandbox executor |
+| Gearbox / AI Pond / others | No public URL | Terraform-defined; deploying would create billable resources |
 
 ## Corrections made during the audit
 
@@ -52,6 +55,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 - The CP snapshot was from 20 Nov. It was refreshed to 11 Dec with per-platform dates.
 - The project count changed from 6 featured + 9 archive to 8 featured + 7 archive (15 project repositories total).
 - The GitHub profile README called NOVA private, linked the portfolio source instead of the live site, and listed OpenCS last. It now leads with OpenCS, links the live portfolio and resume, and uses the 11 Dec CP figures.
+- Deployment audit found live Vercel projects not exposed by GitHub homepage fields: NOVA (serverless compiler API) and Outlast Media. Both are now linked as Live Demo actions. BKT is deployed but protected by Vercel Authentication, so it is not linked.
 
 ## Claims deliberately not made
 

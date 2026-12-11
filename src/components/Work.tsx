@@ -14,19 +14,43 @@ type Open = (p: Project) => void
 function Meta({ p, open, large }: { p: Project; open: Open; large?: boolean }) {
   return (
     <div className="flex h-full flex-col">
-      <div className="eyebrow mb-5 flex items-center gap-3">
+      <div className="eyebrow mb-5 flex flex-wrap items-center gap-3">
         <span className="text-indigo">{p.index}</span>
         <span className="h-px w-8 bg-line" />
         <span>{p.status}</span>
+        {p.demo && (
+          <span className="inline-flex items-center gap-1.5 text-aurora">
+            <span className="h-1.5 w-1.5 rounded-full bg-aurora" />
+            Live
+          </span>
+        )}
       </div>
       <h3 className={`font-medium leading-[1.02] tracking-[-0.035em] ${large ? 'text-[clamp(2.4rem,5vw,4.2rem)]' : 'text-[clamp(1.7rem,3vw,2.3rem)]'}`}>{p.title}</h3>
       <p className="serif-i mt-3 text-[1.25rem] leading-snug text-silver">{p.kicker}</p>
-      <p className="mt-5 max-w-md leading-relaxed text-silver">{p.summary}</p>
-      <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.72rem] text-dim" aria-label="Technologies">
+      <ul className="mt-5 max-w-md space-y-2.5 text-[0.95rem] leading-relaxed text-silver" aria-label={`${p.title} engineering highlights`}>
+        {p.highlights.map((h) => (
+          <li key={h} className="flex gap-2.5">
+            <span className="mt-[0.62rem] h-px w-3 shrink-0 bg-indigo" />
+            <span>{h}</span>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[0.72rem] text-dim" aria-label="Technologies">
         {p.stack.map((s) => (<li key={s}>{s}</li>))}
       </ul>
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <button onClick={() => open(p)} className="btn btn-primary !py-2.5" aria-haspopup="dialog">
+        {p.demo && (
+          <a
+            href={p.demo}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-primary !py-2.5"
+            aria-label={`Open the live demo of ${p.title} in a new tab`}
+          >
+            Live Demo <ArrowUpRight size={15} />
+          </a>
+        )}
+        <button onClick={() => open(p)} className={`btn !py-2.5 ${p.demo ? '' : 'btn-primary'}`} aria-haspopup="dialog">
           Case study <ArrowUpRight size={15} />
         </button>
         {p.repo ? (
@@ -71,7 +95,7 @@ export default function Work() {
               Systems I built to <span className="serif-i text-silver">understand systems.</span>
             </>
           }
-          sub="Eight deep dives with case studies that include what is not done, then seven more on my GitHub: fifteen project repositories in all."
+          sub="Eight deep dives with engineering highlights and case studies, then seven more on my GitHub. Live demos are linked only where a public deployment is verified."
         />
 
         {/* 01 flagship */}

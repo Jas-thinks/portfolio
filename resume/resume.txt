@@ -1,4 +1,4 @@
-                                               Jaswinder Singh
+                                                Jaswinder Singh
                        B.Tech Computer Science and Engineering, Indian Institute of Technology Bhilai
          jaswinders@iitbhilai.ac.in | +91 98551 39699 | jas-thinks.github.io/portfolio | github.com/Jas-thinks | LinkedIn
 
@@ -21,8 +21,8 @@ Team project; I authored 11 of 12 commits. github.com/Jas-thinks/opencs-labs
   Uvicorn/FastAPI replicas, 4 JupyterHub nodes, and PostgreSQL 16.
 • Wrote OpenCSLocalSpawner (isolated per-user homes without OS accounts) and content-addressed notebook snapshots with
   interval autosave; a stale base version returns 409 instead of overwriting.
-• Built rubric grading with append-only revisions and a fail-closed isolated grader: network-less container or Kubernetes Job,
-  capabilities dropped, read-only root, CPU/memory/PID limits.
+• Built rubric grading with append-only revisions and a fail-closed isolated grader: network-less Docker with dropped capabilities
+  and CPU/memory/PID limits, or a hardened Kubernetes Job in a default-deny namespace.
 • Added a DB outbox with an in-process async worker (retry/backoff) for grade notifications and autosave pruning; CI runs 15
   backend test modules.
 QubitX — LLM tutor for quantum computing | PyTorch, Transformers, pgvector, FastAPI, React
@@ -45,7 +45,7 @@ Solo project. github.com/Jas-thinks/nexora
 • Built a Bayesian knowledge-tracing mastery model, a hint-ladder mentor, a daily-challenge holdout and a stress tester;
   documented that the stack is not yet deployed to a real VM and that hosted-LLM quality is unverified.
 NOVA — Compiler and SQL engine | C++17, x86-64, FastAPI, React
-Solo project. github.com/Jas-thinks/nova-compiler
+Solo project. Live: nova-compiler-psi.vercel.app · github.com/Jas-thinks/nova-compiler
 • Built a canonical LR(1) parser (432 states, 0 conflicts), three-address IR/CFG/SSA, seven optimization passes, a bytecode VM
   and an x86-64 backend; differential fuzzing agrees on 1,000 programs and the SQL engine matched SQLite on 4,910 queries.
 Gearbox — Peer-to-peer gear rental | Next.js, TypeScript, PostgreSQL, Redis, SQS, Terraform

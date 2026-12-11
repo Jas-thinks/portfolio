@@ -11,6 +11,8 @@ React 19 · TypeScript · Vite · Tailwind CSS 4 · Framer Motion · Lucide icon
 
 ## Highlights
 - **OpenCS Labs first**: the 12-host teaching platform (nginx, 3 FastAPI replicas, 4 JupyterHub nodes, PostgreSQL) leads the project list, with architecture, contribution, verified results and honest limits.
+- **Live demos only where verified**: NOVA's compiler studio (https://nova-compiler-psi.vercel.app) and Outlast Media (https://outlast-media.vercel.app) open in a new tab. Projects without a public deployment show why instead of a dead link.
+- **Three engineering bullets per featured project**: specific architecture, algorithms, limits and measured results; the archive uses two or three and marks deployments explicitly.
 - **Architecture diagrams** for OpenCS Labs, QubitX, VesselWatch, Nexora, NOVA, Gearbox and AI Pond, drawn as data-driven SVG (no screenshots of imagined systems).
 - **Engineering case studies** (`src/components/Systems.tsx`): sandbox isolation, a drained-pipe deadlock, a database-level booking invariant, and an evaluation that reports its own failures.
 - **Data-driven content** in `src/data/`: projects, courses and competitive-programming stats, with per-platform dates.
@@ -28,7 +30,18 @@ npm run preview   # serve dist/
 ```
 
 ## Deployment
-Pushes to `main` build and deploy to GitHub Pages through `.github/workflows/deploy.yml`. `vite.config.ts` sets `base: '/portfolio/'` when `GITHUB_ACTIONS` is set.
+Pushes to `main` build and deploy the portfolio to GitHub Pages through `.github/workflows/deploy.yml`. `vite.config.ts` sets `base: '/portfolio/'` when `GITHUB_ACTIONS` is set.
+
+Verified project deployments (11 Dec 2026):
+
+| Project | URL | Notes |
+|---|---|---|
+| NOVA | https://nova-compiler-psi.vercel.app | React studio + serverless API; `/api/health` reports the native `novac` compiler present, and `/api/compile` was verified with a real program |
+| Outlast Media | https://outlast-media.vercel.app | React 19 SPA on Vercel; waitlist uses a simulated endpoint when no backend URL is configured |
+| BKT | Vercel deployment | Ready, but gated by Vercel Authentication; not publicly accessible, so no public link is shown |
+| Portfolio | https://jas-thinks.github.io/portfolio/ | GitHub Pages |
+
+OpenCS Labs, QubitX, VesselWatch and Nexora have no public deployment; their case studies state the exact infrastructure each one needs.
 
 ## Resume
 Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
@@ -52,6 +65,7 @@ cp resume.pdf ../public/resume.pdf
 ## Content provenance
 - Competitive-programming figures were read on 11 Dec 2026 from the Codeforces API, LeetCode GraphQL and the CodeChef profile page. CodeChef rating is a 20 Nov 2026 snapshot; its solved count was confirmed on 11 Dec.
 - Project claims come from each repository's README, docs and recorded results. The `honest` field in `src/data/projects.ts` records what is not done or not verified.
+- Live demo links were verified on 11 Dec 2026 with HTTP requests and, for NOVA, a real compile/execute call. BKT is deployed but protected by Vercel Authentication, so it is not linked as a public demo.
 - VesselWatch is a team project. The backend contribution is user-reported: the shared repository's commits are attributed to teammates because the team pair-programmed on shared laptops.
 - No invented metrics, users, ratings, deployments or awards. Demo links are shown only when a real public URL exists.
 
