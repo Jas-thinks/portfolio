@@ -40,7 +40,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 |---|---|---|
 | NOVA | **Live** — https://nova-compiler-psi.vercel.app | `/api/health` returns `compiler_found: true`; `/api/compile` executed the arithmetic example and returned baseline + optimized output |
 | Outlast Media | **Live** — https://outlast-media.vercel.app | 200, correct title and React assets; waitlist falls back to a simulated service without `VITE_API_BASE_URL` |
-| BKT | **Live** — https://bkt-public.vercel.app | Next.js build with Supabase env vars configured in Vercel; page renders, but Supabase tables are empty |
+| BKT | **Live** — https://bkt-public.vercel.app | Next.js build with Supabase env vars configured in Vercel; page renders, but Supabase tables are empty. Cold starts can take ~25–30 s |
 | STT Question Bank | **Live** — https://stt-site.vercel.app/Code/ | Browser test selected DSA/Easy and loaded 20 questions; all JSON banks return 200 |
 | Proximity API | **Live** — https://proximity-api-ashy.vercel.app/docs | `/health` returns 10,000 locations; `/search` returned ranked IDs |
 | Portfolio | **Live** — https://jas-thinks.github.io/portfolio/ | GitHub Pages; HTTP 200, assets and resume verified |
@@ -50,7 +50,8 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | Nexora | No public URL | Docker host, Postgres+pgvector, Redis and sandbox executor |
 | Interview Prep Platform | No public URL | Needs MongoDB, a Judge0 service and an Express server; no free credentials/account configured |
 | Encrypted Group Chat | No public URL | Flask-SocketIO needs a long-lived WebSocket host; Vercel serverless does not support it |
-| AI Pond / Gearbox / backdoor / Network Science | No public URL | Heavy geospatial stack, AWS services, or a Streamlit host; deployments would require accounts or billable resources |
+| AI Pond | Deployment attempted; runtime blocked | Vercel build succeeded, but the function failed to import `rasterio`: `libexpat.so.1` is missing in the runtime. Requires a host with GDAL system libraries |
+| Gearbox / backdoor / Network Science | No public URL | AWS services, a Streamlit host/GPU, or a report-only deliverable; deployments would require accounts or billable resources |
 
 ## Corrections made during the audit
 

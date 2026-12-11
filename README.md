@@ -36,7 +36,7 @@ Verified project deployments (11 Dec 2026):
 |---|---|---|
 | NOVA | https://nova-compiler-psi.vercel.app | React studio + serverless API; `/api/health` reports the native `novac` compiler present, and `/api/compile` was verified with a real program |
 | Outlast Media | https://outlast-media.vercel.app | React 19 SPA on Vercel; waitlist uses a simulated endpoint when no backend URL is configured |
-| BKT | https://bkt-public.vercel.app | Next.js 16 + Supabase deployment; renders correctly, but the Supabase tables currently have no rows |
+| BKT | https://bkt-public.vercel.app | Next.js 16 + Supabase deployment; renders correctly, but the Supabase tables currently have no rows. Cold starts can take ~25–30 s |
 | STT Question Bank | https://stt-site.vercel.app/Code/ | Static timed quiz; 40 JSON banks, 20 random questions, streak tracking |
 | Proximity API | https://proximity-api-ashy.vercel.app/docs | FastAPI on Vercel; `/health` reports 10,000 locations and `/search` returns ranked IDs |
 | Portfolio | https://jas-thinks.github.io/portfolio/ | GitHub Pages |
