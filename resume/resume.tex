@@ -9,7 +9,15 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 
-\hypersetup{pdftitle={Jaswinder Singh - Resume}, pdfauthor={Jaswinder Singh}, pdfsubject={SDE and AI Engineering Resume}}
+\definecolor{linkblue}{RGB}{20,70,140}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  pdftitle={Jaswinder Singh - Software Engineering Resume},
+  pdfauthor={Jaswinder Singh},
+  pdfsubject={SDE, Backend, Full-stack, AI and ML Engineering}
+}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -18,80 +26,90 @@
 \titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-0.55em}\rule{\textwidth}{0.4pt}]
 \titlespacing*{\section}{0pt}{5pt}{2pt}
 \setlist[itemize]{leftmargin=1.05em,itemsep=0.15pt,topsep=0.5pt,parsep=0pt}
+
 \newcommand{\project}[3]{%
-  \vspace{1pt}%
-  \textbf{#1} \textbar{} \textit{#2}\\[0.5pt]
-  #3\par
+  \vspace{2pt}%
+  \textbf{\href{#1}{#2}} \hfill #3\\
 }
+\newcommand{\plinks}[1]{{\footnotesize #1}\par}
+\newcommand{\sep}{\ \textbar{}\ }
 
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries Jaswinder Singh}\\[3pt]
-  B.Tech Computer Science and Engineering, Indian Institute of Technology Bhilai\\
-  \small
-  \href{mailto:jaswinders@iitbhilai.ac.in}{jaswinders@iitbhilai.ac.in} \textbar{}
-  +91 98551 39699 \textbar{}
-  \href{https://jas-thinks.github.io/portfolio/}{jas-thinks.github.io/portfolio} \textbar{}
-  \href{https://github.com/Jas-thinks}{github.com/Jas-thinks} \textbar{}
-  \href{https://www.linkedin.com/in/jaswinder-singh-968153300/}{LinkedIn}
+  {\LARGE\bfseries Jaswinder Singh}\\[2pt]
+  B.Tech Computer Science and Engineering \sep IIT Bhilai \sep 2023--2027\\
+  {\small Software Engineering \sep Backend Systems \sep AI/ML}\\[2pt]
+  {\small
+    \href{mailto:jaswinders@iitbhilai.ac.in}{Email}\sep
+    +91 98551 39699\sep
+    \href{https://jas-thinks.github.io/portfolio/}{\textbf{jas-thinks.github.io/portfolio}}\sep
+    \href{https://github.com/Jas-thinks}{GitHub}\sep
+    \href{https://www.linkedin.com/in/jaswinder-singh-968153300/}{LinkedIn}\\
+    \href{https://codeforces.com/profile/jas.thinks}{Codeforces}\sep
+    \href{https://leetcode.com/u/Jas_thinks/}{LeetCode}\sep
+    \href{https://www.codechef.com/users/jasthinks}{CodeChef}
+  }
 \end{center}
 
 \section*{Education}
-\textbf{Indian Institute of Technology Bhilai} \hfill 2023 -- 2027\\
+\textbf{Indian Institute of Technology Bhilai} \hfill 2023--2027\\
 B.Tech in Computer Science and Engineering \hfill Bhilai, India\\
 \textit{Coursework:} Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, Compiler Design, AI, NLP.
 
 \section*{Technical Skills}
 \begin{itemize}
   \item \textbf{Languages:} C++17, Python, TypeScript/JavaScript, SQL.
-  \item \textbf{Backend and Systems:} FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux; multi-node deployment, database constraints, transactional outbox, idempotency, caching, rate limiting, CI/CD, sandbox isolation.
+  \item \textbf{Backend and Systems:} FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux; multi-node deployment, database constraints, transactional outbox, idempotency, caching, rate limiting, sandbox isolation.
   \item \textbf{AI/ML:} PyTorch, Transformers, NLP, LLM applications, RAG (hybrid retrieval, RRF, cross-encoder reranking), NLI faithfulness, LoRA fine-tuning, model evaluation.
   \item \textbf{Web and Testing:} React 19, Next.js, Tailwind CSS, Vite; pytest, integration tests, differential fuzzing.
 \end{itemize}
 
 \section*{Selected Projects}
 
-\project{OpenCS Labs --- Backend and multi-node deployment}{Python, FastAPI, PostgreSQL, JupyterHub, nginx, Docker}{Team project; I authored 11 of 12 commits. \href{https://github.com/Jas-thinks/opencs-labs}{github.com/Jas-thinks/opencs-labs}}
+\project{https://github.com/Jas-thinks/opencs-labs}{OpenCS Labs}{Team project \sep 11/12 commits \sep campus deployment}
+\plinks{\href{https://github.com/Jas-thinks/opencs-labs}{GitHub}\sep \href{https://github.com/Jas-thinks/opencs-labs/blob/main/HLD.md}{Architecture}\sep \href{https://github.com/Jas-thinks/opencs-labs/blob/main/docs/API.md}{API}\sep \href{https://github.com/Jas-thinks/opencs-labs/blob/main/docs/DEPLOYMENT.md}{Deployment}}
 \begin{itemize}
-  \item Deployed a 12-host native topology without Kubernetes or Docker on the hosts: nginx frontend and load balancer, 3 Uvicorn/FastAPI replicas, 4 JupyterHub nodes, and PostgreSQL 16.
-  \item Wrote OpenCSLocalSpawner (isolated per-user homes without OS accounts) and content-addressed notebook snapshots with interval autosave; a stale base version returns 409 instead of overwriting.
-  \item Built rubric grading with append-only revisions and a fail-closed isolated grader: network-less Docker with dropped capabilities and CPU/memory/PID limits, or a hardened Kubernetes Job in a default-deny namespace.
-  \item Added a DB outbox with an in-process async worker (retry/backoff) for grade notifications and autosave pruning; CI runs 15 backend test modules.
+  \item Deployed a 12-host native topology: nginx frontend and load balancer, 3 Uvicorn/FastAPI replicas, 4 JupyterHub nodes and PostgreSQL 16; wrote a LocalProcessSpawner for isolated per-user homes without OS accounts.
+  \item Implemented content-addressed notebook snapshots (SHA-256 + gzip) and interval autosave with optimistic concurrency; a stale base version returns 409 instead of overwriting.
+  \item Built rubric grading with append-only revisions and a fail-closed grader (network-less Docker with dropped capabilities/limits, or a hardened Kubernetes Job); added a DB outbox worker; CI runs 15 backend test modules.
 \end{itemize}
 
-\project{QubitX --- LLM tutor for quantum computing}{PyTorch, Transformers, pgvector, FastAPI, React}{Solo project. \href{https://github.com/Jas-thinks/QubitX}{github.com/Jas-thinks/QubitX}}
+\project{https://github.com/Jas-thinks/QubitX}{QubitX}{LLM/NLP tutor \sep solo}
+\plinks{\href{https://github.com/Jas-thinks/QubitX}{GitHub}\sep \href{https://github.com/Jas-thinks/QubitX/blob/main/hld.md}{Architecture}\sep \href{https://github.com/Jas-thinks/QubitX/blob/main/docs/nlp_interfaces.md}{NLP Docs}\sep \href{https://github.com/Jas-thinks/QubitX/blob/main/eval/results/REPORT.md}{Evaluation}}
 \begin{itemize}
-  \item Built a tutor with hybrid dense + full-text retrieval, reciprocal rank fusion and cross-encoder reranking: MRR@10 0.796, Recall@5 0.873 on 104 test questions.
-  \item Added NLI faithfulness checking of every cited claim (citation precision 0.58; 69\% of claims flagged), a cascade intent router (macro-F1 0.963), and T5 / Qwen-LoRA text-to-circuit parsers (accuracy 0.680 / 0.660) with a reproducible evaluation harness.
-  \item Implemented Socratic hints with a leak guard (0\% leak over 54 hints) and grounded quiz generation, where only 8 of 60 questions survived all filters.
+  \item Built hybrid dense + full-text retrieval with reciprocal rank fusion and cross-encoder reranking (MRR@10 0.796, Recall@5 0.873 on 104 questions) plus an out-of-scope decline gate.
+  \item Added a cascade intent router (macro-F1 0.963), T5/Qwen-LoRA text-to-circuit parsers (0.680/0.660 execution accuracy) and NLI faithfulness checks that flagged 69\% of cited claims.
+  \item Shipped a reproducible \texttt{make eval} harness with baselines and ablations per component; Socratic hint leak guard held 0\% over 54 hints.
 \end{itemize}
 
-\project{VesselWatch --- Oil-spill detection}{Python, Kafka, Airflow, PyTorch, YOLOv8, FastAPI, Next.js}{Team of four; backend development. \href{https://github.com/Jas-thinks/oil-spill-detection}{github.com/Jas-thinks/oil-spill-detection}}
+\project{https://github.com/Jas-thinks/nova-compiler}{NOVA}{Compilers and SQL engine \sep solo}
+\plinks{\href{https://nova-compiler-psi.vercel.app}{\textbf{Live Demo}}\sep \href{https://github.com/Jas-thinks/nova-compiler}{GitHub}\sep \href{https://github.com/Jas-thinks/nova-compiler/blob/main/docs/ARCHITECTURE.md}{Architecture}\sep \href{https://github.com/Jas-thinks/nova-compiler/blob/main/docs/API_DOCUMENTATION.md}{API}}
 \begin{itemize}
-  \item Worked on the backend/API layer of an event-driven pipeline: live AIS over Kafka, a Transformer contrastive encoder with a FAISS memory bank, a trigger bridge, and Airflow validation with Sentinel-1 SAR imagery and YOLOv8.
+  \item Built a hand-written lexer and canonical LR(1) parser (432 states, 0 conflicts), three-address IR, CFG/dominators/liveness, pruned SSA and seven optimization passes.
+  \item Added a stack bytecode VM with a time-travel debugger and an x86-64 backend; differential fuzzing agrees across four execution paths on 1,000 programs, and the SQL engine matched SQLite on 4,910 queries.
+  \item The live deployment runs the native \texttt{novac} compiler behind a serverless API with compile, execute and step-debug endpoints, capped at 64 KiB source and 10 s compile time.
 \end{itemize}
 
-\project{Nexora --- AI mentor for DSA and system design}{FastAPI, Next.js, PostgreSQL, Redis, Docker, GitHub Actions}{Solo project. \href{https://github.com/Jas-thinks/nexora}{github.com/Jas-thinks/nexora}}
+\project{https://github.com/Jas-thinks/oil-spill-detection}{VesselWatch}{ML systems \sep team of four \sep backend}
+\plinks{\href{https://github.com/Jas-thinks/oil-spill-detection}{GitHub}\sep \href{https://github.com/Jas-thinks/oil-spill-detection/blob/main/docs/ais-pipeline-phases.md}{Architecture}\sep \href{https://github.com/Jas-thinks/oil-spill-detection/blob/main/docs/backend-implementation-summary.md}{Backend Notes}}
 \begin{itemize}
-  \item Architected 3 API replicas and 2 web replicas behind nginx with PostgreSQL + pgvector, Redis, a DB-backed job queue and a sandboxed code executor; CI/CD publishes GHCR images with a smoke test and rollback.
-  \item Built a Bayesian knowledge-tracing mastery model, a hint-ladder mentor, a daily-challenge holdout and a stress tester; documented that the stack is not yet deployed to a real VM and that hosted-LLM quality is unverified.
+  \item Team ML system: AIS WebSocket $\rightarrow$ Kafka $\rightarrow$ Transformer contrastive encoder + FAISS memory bank $\rightarrow$ anomaly events $\rightarrow$ SAR triggers; Airflow validates with Sentinel-1 imagery and YOLOv8.
+  \item The trigger bridge gates satellite tasking with score, geofence and cooldown rules; incidents move PROCESSING $\rightarrow$ VERIFIED/FAILED. My backend/API contribution is user-reported: shared laptops put commits under teammates.
 \end{itemize}
 
-\project{NOVA --- Compiler and SQL engine}{C++17, x86-64, FastAPI, React}{Solo project. Live: \href{https://nova-compiler-psi.vercel.app}{nova-compiler-psi.vercel.app} · \href{https://github.com/Jas-thinks/nova-compiler}{github.com/Jas-thinks/nova-compiler}}
+\project{https://github.com/Jas-thinks/nexora}{Nexora}{Distributed backend and AI mentor \sep solo}
+\plinks{\href{https://github.com/Jas-thinks/nexora}{GitHub}\sep \href{https://github.com/Jas-thinks/nexora/blob/main/docs/architecture/distributed-system.md}{Architecture}\sep \href{https://github.com/Jas-thinks/nexora/blob/main/docs/API.md}{API}}
 \begin{itemize}
-  \item Built a canonical LR(1) parser (432 states, 0 conflicts), three-address IR/CFG/SSA, seven optimization passes, a bytecode VM and an x86-64 backend; differential fuzzing agrees on 1,000 programs and the SQL engine matched SQLite on 4,910 queries.
-\end{itemize}
-
-\project{Gearbox --- Peer-to-peer gear rental}{Next.js, TypeScript, PostgreSQL, Redis, SQS, Terraform}{Solo project. \href{https://github.com/Jas-thinks/gearbox}{github.com/Jas-thinks/gearbox}}
-\begin{itemize}
-  \item Enforced non-overlapping bookings with a PostgreSQL GiST exclusion constraint on (equipment, daterange), safe retries with Redis idempotency claims backed by a unique DB key, and a transactional outbox relayed to SQS with a dead-letter queue.
+  \item Architected 3 FastAPI and 2 Next.js replicas behind nginx with PostgreSQL + pgvector, Redis, a DB-backed job queue and a sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
+  \item Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest disagreeing input, and an output-flood deadlock was fixed and regression-tested.
 \end{itemize}
 
 \section*{Competitive Programming and Achievements}
 \begin{itemize}
-  \item \textbf{Codeforces:} 488 distinct problems solved across 47 rated contests; peak rating 1448 (Specialist), current 1065. \textbf{CodeChef:} 145 problems solved; rating 1476, highest 1497 (20 Nov 2026 snapshot).
-  \item \textbf{LeetCode:} 121 problems solved (62 Easy, 52 Medium, 7 Hard); contest rating 1446 over 3 contests. \textbf{754 problems solved across the three platforms} (distinct per platform; cross-platform duplicates not subtracted).
+  \item \textbf{Codeforces:} 488 distinct problems solved across 47 rated contests; peak rating 1448 (Specialist), current 1065.
+  \item \textbf{CodeChef:} 145 problems solved; rating 1476, highest 1497 (20 Nov 2026 snapshot). \textbf{LeetCode:} 121 solved (62 Easy, 52 Medium, 7 Hard); contest rating 1446.
+  \item \textbf{754 problems solved across the three platforms} (distinct per platform; cross-platform duplicates not subtracted).
 \end{itemize}
 
 \end{document}

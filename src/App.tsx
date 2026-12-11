@@ -1,4 +1,3 @@
-import BackgroundEffects from './components/BackgroundEffects'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -17,8 +16,6 @@ export default function App() {
   return (
     <>
       <a href="#about" className="skip">Skip to content</a>
-      <BackgroundEffects />
-      <div className="grain" aria-hidden="true" />
       <Navbar resume={resume} />
       <main>
         <Hero resume={resume} />

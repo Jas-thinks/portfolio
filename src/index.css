@@ -264,3 +264,13 @@ body {
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 .cue { animation: cue 2.4s ease-in-out infinite; }
+
+/* Minimal presentation: flat surfaces, hairline borders, no decorative gradients. */
+.card-edge {
+  background-color: var(--color-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--color-line) !important;
+}
+.card-edge::before {
+  display: none !important;
+}
