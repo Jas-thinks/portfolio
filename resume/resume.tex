@@ -2,33 +2,28 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=0.5in]{geometry}
+\usepackage[margin=0.55in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 
-\definecolor{linkblue}{RGB}{20,70,140}
 \hypersetup{
-  colorlinks=true,
-  urlcolor=linkblue,
-  linkcolor=linkblue,
+  hidelinks,
   pdftitle={Jaswinder Singh - Software Engineering Resume},
   pdfauthor={Jaswinder Singh},
-  pdfsubject={SDE, Backend, Full-stack, AI and ML Engineering}
+  pdfsubject={SDE, Backend and AI Engineering}
 }
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\renewcommand{\normalsize}{\fontsize{9.5pt}{11pt}\selectfont}
 \titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-0.55em}\rule{\textwidth}{0.4pt}]
-\titlespacing*{\section}{0pt}{4pt}{1.5pt}
-\setlist[itemize]{leftmargin=1.05em,itemsep=0.15pt,topsep=0.5pt,parsep=0pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.5pt,topsep=1pt,parsep=0pt}
 
 \newcommand{\project}[3]{%
-  \vspace{2pt}%
+  \vspace{3pt}%
   \textbf{\href{#1}{#2}} \hfill #3\\
 }
 \newcommand{\plinks}[1]{{\footnotesize #1}\par}
@@ -37,13 +32,12 @@
 \begin{document}
 
 \begin{center}
-  {\LARGE\bfseries Jaswinder Singh}\\[2pt]
+  {\LARGE\bfseries Jaswinder Singh}\\[3pt]
   B.Tech Computer Science and Engineering \sep IIT Bhilai \sep 2023--2027\\
-  {\small Software Engineering \sep Backend Systems \sep AI/ML}\\[2pt]
   {\small
     \href{mailto:jaswinders@iitbhilai.ac.in}{Email}\sep
     +91 98551 39699\sep
-    \href{https://jas-thinks.github.io/portfolio/}{\textbf{jas-thinks.github.io/portfolio}}\sep
+    \href{https://jas-thinks.github.io/portfolio/}{Portfolio}\sep
     \href{https://github.com/Jas-thinks}{GitHub}\sep
     \href{https://www.linkedin.com/in/jaswinder-singh-968153300/}{LinkedIn}\\
     \href{https://codeforces.com/profile/jas.thinks}{Codeforces}\sep
@@ -53,65 +47,62 @@
 \end{center}
 
 \section*{Professional Summary}
-Computer Science undergraduate at IIT Bhilai (2027) building backend systems and evaluated LLM pipelines. Deployed nginx/FastAPI services with PostgreSQL, implemented concurrency-safe storage and sandboxed grading, and built retrieval/NLI pipelines with reproducible evaluation. Seeking SDE, backend or AI engineering internships.
+Computer Science undergraduate at IIT Bhilai (2027) building backend systems and evaluated LLM pipelines. Seeking SDE or AI engineering internships with hands-on FastAPI, PostgreSQL and retrieval experience.
 
-\section*{Selected Projects}
+\section*{Projects}
 
-\project{https://github.com/Jas-thinks/opencs-labs}{OpenCS Labs}{Team project \sep 11/12 commits \sep campus deployment}
-\plinks{\href{https://github.com/Jas-thinks/opencs-labs}{GitHub}\sep \href{https://github.com/Jas-thinks/opencs-labs/blob/main/HLD.md}{Architecture}\sep \href{https://github.com/Jas-thinks/opencs-labs/blob/main/docs/API.md}{API}\sep \href{https://github.com/Jas-thinks/opencs-labs/blob/main/docs/DEPLOYMENT.md}{Deployment}}
+\project{https://github.com/Jas-thinks/opencs-labs}{OpenCS Labs}{Multi-node teaching platform}
+\plinks{\href{https://github.com/Jas-thinks/opencs-labs}{GitHub}}
 \begin{itemize}
-  \item Deployed a 12-host native topology: nginx frontend and load balancer, 3 Uvicorn/FastAPI replicas, 4 JupyterHub nodes and PostgreSQL 16; wrote a LocalProcessSpawner for isolated per-user homes without OS accounts.
-  \item Implemented content-addressed notebook snapshots (SHA-256 + gzip) and interval autosave with optimistic concurrency; a stale base version returns 409 instead of overwriting.
-  \item Built rubric grading with append-only revisions and a fail-closed grader (network-less Docker with dropped capabilities/limits, or a hardened Kubernetes Job); added a DB outbox worker; CI runs 15 backend test modules.
+  \item Deployed a 12-host native topology with nginx, 3 FastAPI replicas, 4 JupyterHub nodes and PostgreSQL 16; wrote a local spawner for isolated per-user homes without OS accounts.
+  \item Implemented content-addressed notebook snapshots, 409-safe autosave and fail-closed sandboxed grading; added a database outbox worker and 15 backend test modules.
 \end{itemize}
 
-\project{https://github.com/Jas-thinks/QubitX}{QubitX}{LLM/NLP tutor \sep solo}
-\plinks{\href{https://github.com/Jas-thinks/QubitX}{GitHub}\sep \href{https://github.com/Jas-thinks/QubitX/blob/main/hld.md}{Architecture}\sep \href{https://github.com/Jas-thinks/QubitX/blob/main/docs/nlp_interfaces.md}{NLP Docs}\sep \href{https://github.com/Jas-thinks/QubitX/blob/main/eval/results/REPORT.md}{Evaluation}}
+\project{https://github.com/Jas-thinks/QubitX}{QubitX}{LLM and NLP tutor}
+\plinks{\href{https://github.com/Jas-thinks/QubitX}{GitHub}}
 \begin{itemize}
   \item Built hybrid dense + full-text retrieval with reciprocal rank fusion and cross-encoder reranking (MRR@10 0.796, Recall@5 0.873 on 104 questions) plus an out-of-scope decline gate.
-  \item Added a cascade intent router (macro-F1 0.963), T5/Qwen-LoRA text-to-circuit parsers (0.680/0.660 execution accuracy) and NLI faithfulness checks that flagged 69\% of cited claims.
-  \item Shipped a reproducible \texttt{make eval} harness with baselines and ablations per component; Socratic hint leak guard held 0\% over 54 hints.
+  \item Added a cascade intent router (macro-F1 0.963), T5/Qwen-LoRA text-to-circuit parsers (0.680/0.660 execution accuracy) and NLI faithfulness checks; shipped a reproducible evaluation harness.
 \end{itemize}
 
-\project{https://github.com/Jas-thinks/nova-compiler}{NOVA}{Compilers and SQL engine \sep solo}
-\plinks{\href{https://nova-compiler-psi.vercel.app}{\textbf{Live Demo}}\sep \href{https://github.com/Jas-thinks/nova-compiler}{GitHub}\sep \href{https://github.com/Jas-thinks/nova-compiler/blob/main/docs/ARCHITECTURE.md}{Architecture}\sep \href{https://github.com/Jas-thinks/nova-compiler/blob/main/docs/API_DOCUMENTATION.md}{API}}
+\project{https://github.com/Jas-thinks/nova-compiler}{NOVA}{Compiler and SQL engine}
+\plinks{\href{https://nova-compiler-psi.vercel.app}{\textbf{Live Demo}}\sep \href{https://github.com/Jas-thinks/nova-compiler}{GitHub}}
 \begin{itemize}
-  \item Built a hand-written lexer and canonical LR(1) parser (432 states, 0 conflicts), three-address IR, CFG/dominators/liveness, pruned SSA and seven optimization passes.
-  \item Added a stack bytecode VM with a time-travel debugger and an x86-64 backend; differential fuzzing agrees across four execution paths on 1,000 programs, and the SQL engine matched SQLite on 4,910 queries.
-  \item The live deployment runs the native \texttt{novac} compiler behind a serverless API with compile, execute and step-debug endpoints, capped at 64 KiB source and 10 s compile time.
+  \item Built a hand-written lexer, canonical LR(1) parser, three-address IR/CFG/SSA, seven optimization passes, a bytecode VM and an x86-64 backend; the SQL engine matched SQLite on 4,910 queries.
+  \item The live deployment runs the native compiler behind a serverless API with compile, execute and step-debug endpoints; differential fuzzing agrees across 1,000 programs.
 \end{itemize}
 
-\project{https://github.com/Jas-thinks/oil-spill-detection}{VesselWatch}{ML systems \sep team of four \sep backend}
-\plinks{\href{https://github.com/Jas-thinks/oil-spill-detection}{GitHub}\sep \href{https://github.com/Jas-thinks/oil-spill-detection/blob/main/docs/ais-pipeline-phases.md}{Architecture}\sep \href{https://github.com/Jas-thinks/oil-spill-detection/blob/main/docs/backend-implementation-summary.md}{Backend Notes}}
+\project{https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT}{STT Question Bank}{Timed interview practice}
+\plinks{\href{https://stt-site.vercel.app/Code/}{\textbf{Live Demo}}\sep \href{https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT}{GitHub}}
 \begin{itemize}
-  \item Team ML system: AIS WebSocket $\rightarrow$ Kafka $\rightarrow$ Transformer contrastive encoder + FAISS memory bank $\rightarrow$ anomaly events $\rightarrow$ SAR triggers; Airflow validates with Sentinel-1 imagery and YOLOv8.
-  \item The trigger bridge gates satellite tasking with score, geofence and cooldown rules; incidents move PROCESSING $\rightarrow$ VERIFIED/FAILED. My backend/API contribution is user-reported: shared laptops put commits under teammates.
+  \item Built a timed interview-practice app over 40 JSON question banks covering DSA, OS, DBMS, SQL, networks, system design, ML, DL and GenAI.
+  \item Samples 20 random questions, applies per-level countdowns and persists study streaks in browser storage; deployed as a static web application.
 \end{itemize}
 
-\project{https://github.com/Jas-thinks/nexora}{Nexora}{Distributed backend and AI mentor \sep solo}
-\plinks{\href{https://github.com/Jas-thinks/nexora}{GitHub}\sep \href{https://github.com/Jas-thinks/nexora/blob/main/docs/architecture/distributed-system.md}{Architecture}\sep \href{https://github.com/Jas-thinks/nexora/blob/main/docs/API.md}{API}}
+\project{https://github.com/Jas-thinks/oil-spill-detection}{VesselWatch}{Oil-spill detection ML system}
+\plinks{\href{https://github.com/Jas-thinks/oil-spill-detection}{GitHub}}
 \begin{itemize}
-  \item Architected 3 FastAPI and 2 Next.js replicas behind nginx with PostgreSQL + pgvector, Redis, a DB-backed job queue and a sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
-  \item Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest disagreeing input, and an output-flood deadlock was fixed and regression-tested.
+  \item Built backend/API components for an event-driven AIS $\rightarrow$ Kafka $\rightarrow$ Transformer contrastive encoder + FAISS $\rightarrow$ SAR trigger pipeline with Airflow and YOLOv8.
+  \item Added score, geofence and cooldown gates for satellite tasking and explicit incident states; the system validates anomalies against Sentinel-1 imagery.
 \end{itemize}
 
 \section*{Technical Skills}
 \begin{itemize}
   \item \textbf{Languages:} C++17, Python, TypeScript/JavaScript, SQL.
-  \item \textbf{Backend and Systems:} FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux; multi-node deployment, database constraints, transactional outbox, idempotency, caching, rate limiting, sandbox isolation.
-  \item \textbf{AI/ML:} PyTorch, Transformers, NLP, LLM applications, RAG (hybrid retrieval, RRF, cross-encoder reranking), NLI faithfulness, LoRA fine-tuning, model evaluation.
+  \item \textbf{Backend:} FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux; outbox, idempotency, caching, rate limiting, sandbox isolation.
+  \item \textbf{AI/ML:} PyTorch, Transformers, NLP, LLM applications, hybrid retrieval, NLI, LoRA fine-tuning, model evaluation.
   \item \textbf{Web and Testing:} React 19, Next.js, Tailwind CSS, Vite; pytest, integration tests, differential fuzzing.
 \end{itemize}
 
 \section*{Education}
 \textbf{Indian Institute of Technology Bhilai} \hfill 2023--2027\\
-B.Tech in Computer Science and Engineering \hfill Bhilai, India\\
+B.Tech in Computer Science and Engineering \hfill CGPA: 6.0/10\\
 \textit{Coursework:} Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, Compiler Design, AI, NLP.
 
 \section*{Competitive Programming and Achievements}
 \begin{itemize}
-  \item \textbf{Codeforces:} 488 distinct problems solved across 47 rated contests; peak rating 1448 (Specialist), current 1065.
-  \item \textbf{CodeChef:} 145 problems solved; rating 1476, highest 1497 (20 Nov 2026 snapshot). \textbf{LeetCode:} 121 solved (62 Easy, 52 Medium, 7 Hard); contest rating 1446. \textbf{754 problems solved across the three platforms} (distinct per platform; cross-platform duplicates not subtracted).
+  \item \textbf{Codeforces:} 488 problems solved across 47 rated contests; peak rating 1448 (Specialist), current 1065.
+  \item \textbf{CodeChef:} 145 problems solved, rating 1476. \textbf{LeetCode:} 121 problems solved, contest rating 1446.
 \end{itemize}
 
 \end{document}

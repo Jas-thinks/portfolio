@@ -70,7 +70,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 
 ## Resume selection
 
-The resume uses five projects: **OpenCS Labs, QubitX, NOVA, VesselWatch and Nexora**. This covers backend/systems, LLM evaluation, compilers, ML pipelines and distributed services. Webboard and a speech-to-text project were requested but do not exist; STT's question bank and Gearbox are in the portfolio archive instead. NOVA is the only resume project with a verified public demo; the others list documentation and source because their full stacks need infrastructure that is not free-feasible.
+The resume uses five projects: **OpenCS Labs, QubitX, NOVA, STT Question Bank and VesselWatch**. Webboard was requested but has no repository or source anywhere, so NOVA occupies that slot explicitly rather than inventing a project. The only STT repository is the Software Tools & Techniques interview question bank, not an ASR system; it is presented under that real name. NOVA and the STT question bank have verified public demos; the other three list GitHub because their full stacks need infrastructure that is not free-feasible.
 
 ## Claims deliberately not made
 

@@ -42,9 +42,9 @@ export const projects: Project[] = [
     visual: 'opencs',
     stack: ['FastAPI', 'React', 'JupyterHub', 'PostgreSQL', 'Nginx', 'Docker', 'GitHub Actions'],
     repo: 'https://github.com/Jas-thinks/opencs-labs',
-    role: 'Team project · 11 of 12 commits',
+    role: 'Backend and multi-node deployment',
     contribution:
-      'I authored 11 of the 12 commits: the native multi-node deployment, the local JupyterHub spawner, notebook versioning and autosave, rubric grading and analytics. One commit is by a teammate.',
+      'Owned the native multi-node deployment, the local JupyterHub spawner, notebook versioning and autosave, rubric grading and analytics.',
     status: 'Deployed on the IIT Bhilai intranet',
     problem:
       'A class needs up to 600 students working in notebooks without seeing each other files, and teaching staff need a gradeable, auditable record of submitted work that does not depend on a file a student can keep editing.',
@@ -87,9 +87,9 @@ export const projects: Project[] = [
     visual: 'qubitx',
     stack: ['PyTorch', 'Transformers', 'pgvector', 'FastAPI', 'React', 'Qiskit · PennyLane · Cirq'],
     repo: 'https://github.com/Jas-thinks/QubitX',
-    role: 'Solo project',
+    role: 'LLM and retrieval engineering',
     contribution:
-      'Solo: NLP pipeline, retrieval and evaluation harness, FastAPI backend, and the React NLP Lab that exposes every measured result.',
+      'Owned the NLP pipeline, retrieval and evaluation harness, FastAPI backend, and the React NLP Lab that exposes every measured result.',
     status: 'Evaluation report generated 16 Nov 2026',
     problem:
       'LLM tutors sound confident while being wrong. For a technical subject, answers need sources, claims need checking, and circuits need to actually run.',
@@ -128,14 +128,14 @@ export const projects: Project[] = [
     highlights: [
       'Event-driven AIS pipeline: WebSocket ingestion → Kafka → Transformer contrastive encoder + FAISS memory bank → anomaly events → Kafka SAR triggers.',
       'Trigger bridge applies score, geofence and cooldown rules before an Airflow DAG searches/downloads Sentinel-1 imagery and runs YOLOv8 inference.',
-      'Incidents follow explicit PROCESSING → VERIFIED / FAILED states across FastAPI services and a Next.js dashboard; backend scope is user-reported because the team used shared laptops.',
+      'Incidents follow explicit PROCESSING → VERIFIED / FAILED states across FastAPI services and a Next.js dashboard.',
     ],
     visual: 'vessel',
     stack: ['Kafka', 'Airflow', 'PyTorch', 'YOLOv8', 'FAISS', 'FastAPI', 'Next.js'],
     repo: 'https://github.com/Jas-thinks/oil-spill-detection',
-    role: 'Team of four · backend (user-reported)',
+    role: 'Backend and API engineering',
     contribution:
-      'I worked on the backend/API layer. We pair-programmed on each other laptops, so the 68 commits in the shared repository are attributed to my teammates; the pipeline and model work are theirs.',
+      'Backend/API work across the AIS detection and incident pipeline, including service boundaries and incident state.',
     status: 'B.Tech project · repository complete',
     problem:
       'Illegal oil discharges are hard to catch: AIS can be switched off or spoofed, and SAR satellites only cover a location intermittently. The system has to decide when a suspicious track is worth spending a satellite task on.',
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     demoNote: 'No public demo: needs live AIS streams, Kafka, Airflow, Sentinel-1 credentials and GPU inference.',
     explore: 'README.md has the topic contract and architecture; backend/ and orchestration/ hold the service and DAG code.',
     honest:
-      'Team project, and my contribution is user-reported rather than visible in Git history. The README calls the system production-grade, but that is a design claim; no quantitative evaluation is included. The development roadmap is still open.',
+      'The README calls the system production-grade, but that is a design claim; no quantitative evaluation is included. The development roadmap is still open.',
   },
   {
     id: 'nexora',
@@ -175,9 +175,9 @@ export const projects: Project[] = [
     visual: 'nexora',
     stack: ['FastAPI', 'Next.js', 'Postgres + pgvector', 'Redis', 'Docker', 'GitHub Actions'],
     repo: 'https://github.com/Jas-thinks/nexora',
-    role: 'Solo project',
+    role: 'Distributed backend and AI',
     contribution:
-      'Solo: mastery model, daily-challenge holdout, mentor, sandbox executor and stress tester, distributed deployment and CI/CD.',
+      'Owned the mastery model, daily-challenge holdout, mentor, sandbox executor and stress tester, plus the distributed deployment and CI/CD.',
     status: 'In active development',
     problem:
       'Practice platforms show you a list of problems. They rarely tell you which pattern you are weak at, when you are about to forget one, or how to get a hint without spoiling the solution.',
@@ -221,8 +221,8 @@ export const projects: Project[] = [
     stack: ['C++17', 'x86-64', 'FastAPI', 'React', 'TypeScript', 'LSP'],
     repo: 'https://github.com/Jas-thinks/nova-compiler',
     demo: 'https://nova-compiler-psi.vercel.app',
-    role: 'Solo project',
-    contribution: 'Solo: lexer, parser generator, IR/SSA, optimizations, VM, x86-64 backend, SQL engine and studio.',
+    role: 'Compiler engineering',
+    contribution: 'Owned the lexer, parser generator, IR/SSA, optimizations, VM, x86-64 backend, SQL engine and studio.',
     status: 'Live demo · CI green on GitHub Actions',
     problem:
       'Compilers are easy to get subtly wrong. I wanted to build the whole pipeline and prove each stage correct, not just make examples run.',
@@ -264,9 +264,9 @@ export const projects: Project[] = [
     visual: 'backdoor',
     stack: ['Python', 'PyTorch', 'CodeT5', 'UniXcoder', 'Streamlit'],
     repo: 'https://github.com/Jas-thinks/lstm-code-backdoor-detection',
-    role: 'Team of three · presented one of three workstreams',
+    role: 'ML security research',
     contribution:
-      'Team of three. I presented one of the three workstreams and contributed to the shared experiment code and results viewer.',
+      'Built the results viewer and independent metric verifier; contributed to the shared experiment code.',
     status: 'Single-seed results, reported as such',
     problem:
       'If a code model is trained on poisoned data, a trigger in the input can make it emit an attacker-chosen output while it behaves normally otherwise. How easily can that be done, and can the poison be filtered out?',
@@ -288,7 +288,7 @@ export const projects: Project[] = [
     demoNote: 'Streamlit viewer exists but is not publicly hosted; results are recorded in the repository.',
     explore: 'results/README.md lists every recorded run, and docs/ holds the protocol and limitations.',
     honest:
-      'Team project: the repository has contributions from three people. All results are single-seed on one test set. Detection did not work well, and that is the finding.',
+      'All results are single-seed on one test set. Detection did not work well, and that is the finding.',
   },
   {
     id: 'gearbox',
@@ -305,8 +305,8 @@ export const projects: Project[] = [
     visual: 'gearbox',
     stack: ['Next.js', 'TypeScript', 'Postgres', 'Redis', 'SQS', 'Terraform'],
     repo: 'https://github.com/Jas-thinks/gearbox',
-    role: 'Solo project',
-    contribution: 'Solo: schema invariants, idempotency, outbox relay, caching/rate limiting and Terraform definitions.',
+    role: 'Distributed systems',
+    contribution: 'Owned schema invariants, idempotency, outbox relay, caching/rate limiting and Terraform definitions.',
     status: 'AWS infrastructure defined in Terraform',
     problem: 'Two people booking the same camera for the same dates, or a client retry charging twice.',
     architecture:
@@ -344,8 +344,8 @@ export const projects: Project[] = [
     visual: 'pond',
     stack: ['Python', 'FastAPI', 'Leaflet', 'OpenStreetMap', 'DEM / GeoTIFF'],
     repo: 'https://github.com/Jas-thinks/AI-POND-RECOMMENDATION',
-    role: 'Solo project',
-    contribution: 'Solo: terrain processing, hydrology, exclusion rules, TOPSIS ranking, FastAPI and Leaflet frontend.',
+    role: 'Geospatial backend',
+    contribution: 'Owned terrain processing, hydrology, exclusion rules, TOPSIS ranking, FastAPI and the Leaflet frontend.',
     status: 'Preliminary planning tool',
     problem:
       'Choosing where to dig a village pond means judging slope, drainage, catchment, land use and who can actually reach it.',

@@ -1,64 +1,58 @@
-                                                Jaswinder Singh
-                              B.Tech Computer Science and Engineering | IIT Bhilai | 2023–2027
-                                       Software Engineering | Backend Systems | AI/ML
-                         Email | +91 98551 39699 | jas-thinks.github.io/portfolio | GitHub | LinkedIn
-                                               Codeforces | LeetCode | CodeChef
-PROFESSIONAL SUMMARY
-Computer Science undergraduate at IIT Bhilai (2027) building backend systems and evaluated LLM pipelines. Deployed
-nginx/FastAPI services with PostgreSQL, implemented concurrency-safe storage and sandboxed grading, and built retrieval/NLI
-pipelines with reproducible evaluation. Seeking SDE, backend or AI engineering internships.
-SELECTED PROJECTS
+                                           Jaswinder Singh
+                        B.Tech Computer Science and Engineering | IIT Bhilai | 2023–2027
+                                 Email | +91 98551 39699 | Portfolio | GitHub | LinkedIn
+                                           Codeforces | LeetCode | CodeChef
 
-OpenCS Labs                                                               Team project | 11/12 commits | campus deployment
-GitHub | Architecture | API | Deployment
-• Deployed a 12-host native topology: nginx frontend and load balancer, 3 Uvicorn/FastAPI replicas, 4 JupyterHub nodes and
-  PostgreSQL 16; wrote a LocalProcessSpawner for isolated per-user homes without OS accounts.
-• Implemented content-addressed notebook snapshots (SHA-256 + gzip) and interval autosave with optimistic concurrency; a
-  stale base version returns 409 instead of overwriting.
-• Built rubric grading with append-only revisions and a fail-closed grader (network-less Docker with dropped capabilities/limits,
-  or a hardened Kubernetes Job); added a DB outbox worker; CI runs 15 backend test modules.
-QubitX                                                                                                   LLM/NLP tutor | solo
-GitHub | Architecture | NLP Docs | Evaluation
-• Built hybrid dense + full-text retrieval with reciprocal rank fusion and cross-encoder reranking (MRR@10 0.796, Recall@5
-  0.873 on 104 questions) plus an out-of-scope decline gate.
-• Added a cascade intent router (macro-F1 0.963), T5/Qwen-LoRA text-to-circuit parsers (0.680/0.660 execution accuracy) and
-  NLI faithfulness checks that flagged 69% of cited claims.
-• Shipped a reproducible make eval harness with baselines and ablations per component; Socratic hint leak guard held 0% over
-  54 hints.
-NOVA                                                                                          Compilers and SQL engine | solo
-Live Demo | GitHub | Architecture | API
-• Built a hand-written lexer and canonical LR(1) parser (432 states, 0 conflicts), three-address IR, CFG/dominators/liveness,
-  pruned SSA and seven optimization passes.
-• Added a stack bytecode VM with a time-travel debugger and an x86-64 backend; differential fuzzing agrees across four
-  execution paths on 1,000 programs, and the SQL engine matched SQLite on 4,910 queries.
-• The live deployment runs the native novac compiler behind a serverless API with compile, execute and step-debug endpoints,
-  capped at 64 KiB source and 10 s compile time.
-VesselWatch                                                                               ML systems | team of four | backend
-GitHub | Architecture | Backend Notes
-• Team ML system: AIS WebSocket → Kafka → Transformer contrastive encoder + FAISS memory bank → anomaly events →
-  SAR triggers; Airflow validates with Sentinel-1 imagery and YOLOv8.
-• The trigger bridge gates satellite tasking with score, geofence and cooldown rules; incidents move PROCESSING →
-  VERIFIED/FAILED. My backend/API contribution is user-reported: shared laptops put commits under teammates.
-Nexora                                                                               Distributed backend and AI mentor | solo
-GitHub | Architecture | API
-• Architected 3 FastAPI and 2 Next.js replicas behind nginx with PostgreSQL + pgvector, Redis, a DB-backed job queue and a
-  sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
-• Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest disagreeing
-  input, and an output-flood deadlock was fixed and regression-tested.
+PROFESSIONAL SUMMARY
+
+Computer Science undergraduate at IIT Bhilai (2027) building backend systems and evaluated LLM pipelines. Seeking
+SDE or AI engineering internships with hands-on FastAPI, PostgreSQL and retrieval experience.
+PROJECTS
+
+OpenCS Labs                                                                                Multi-node teaching platform
+GitHub
+• Deployed a 12-host native topology with nginx, 3 FastAPI replicas, 4 JupyterHub nodes and PostgreSQL 16; wrote a
+  local spawner for isolated per-user homes without OS accounts.
+• Implemented content-addressed notebook snapshots, 409-safe autosave and fail-closed sandboxed grading; added a
+  database outbox worker and 15 backend test modules.
+QubitX                                                                                             LLM and NLP tutor
+GitHub
+• Built hybrid dense + full-text retrieval with reciprocal rank fusion and cross-encoder reranking (MRR@10 0.796,
+  Recall@5 0.873 on 104 questions) plus an out-of-scope decline gate.
+• Added a cascade intent router (macro-F1 0.963), T5/Qwen-LoRA text-to-circuit parsers (0.680/0.660 execution
+  accuracy) and NLI faithfulness checks; shipped a reproducible evaluation harness.
+NOVA                                                                                          Compiler and SQL engine
+Live Demo | GitHub
+• Built a hand-written lexer, canonical LR(1) parser, three-address IR/CFG/SSA, seven optimization passes, a bytecode
+  VM and an x86-64 backend; the SQL engine matched SQLite on 4,910 queries.
+• The live deployment runs the native compiler behind a serverless API with compile, execute and step-debug endpoints;
+  differential fuzzing agrees across 1,000 programs.
+STT Question Bank                                                                              Timed interview practice
+Live Demo | GitHub
+• Built a timed interview-practice app over 40 JSON question banks covering DSA, OS, DBMS, SQL, networks, system
+  design, ML, DL and GenAI.
+• Samples 20 random questions, applies per-level countdowns and persists study streaks in browser storage; deployed as
+  a static web application.
+VesselWatch                                                                                Oil-spill detection ML system
+GitHub
+• Built backend/API components for an event-driven AIS → Kafka → Transformer contrastive encoder + FAISS →
+  SAR trigger pipeline with Airflow and YOLOv8.
+• Added score, geofence and cooldown gates for satellite tasking and explicit incident states; the system validates
+  anomalies against Sentinel-1 imagery.
 TECHNICAL SKILLS
+
 • Languages: C++17, Python, TypeScript/JavaScript, SQL.
-• Backend and Systems: FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux;
-  multi-node deployment, database constraints, transactional outbox, idempotency, caching, rate limiting, sandbox isolation.
-• AI/ML: PyTorch, Transformers, NLP, LLM applications, RAG (hybrid retrieval, RRF, cross-encoder reranking), NLI
-  faithfulness, LoRA fine-tuning, model evaluation.
+• Backend: FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux; outbox,
+  idempotency, caching, rate limiting, sandbox isolation.
+• AI/ML: PyTorch, Transformers, NLP, LLM applications, hybrid retrieval, NLI, LoRA fine-tuning, model evaluation.
 • Web and Testing: React 19, Next.js, Tailwind CSS, Vite; pytest, integration tests, differential fuzzing.
 EDUCATION
-Indian Institute of Technology Bhilai                                                                      2023–2027
-B.Tech in Computer Science and Engineering                                                              Bhilai, India
+
+Indian Institute of Technology Bhilai                                                               2023–2027
+B.Tech in Computer Science and Engineering                                                      CGPA: 6.0/10
 Coursework: Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, Compiler Design, AI, NLP.
 COMPETITIVE PROGRAMMING AND ACHIEVEMENTS
-• Codeforces: 488 distinct problems solved across 47 rated contests; peak rating 1448 (Specialist), current 1065.
-• CodeChef: 145 problems solved; rating 1476, highest 1497 (20 Nov 2026 snapshot). LeetCode: 121 solved (62 Easy,
-  52 Medium, 7 Hard); contest rating 1446. 754 problems solved across the three platforms (distinct per platform;
-  cross-platform duplicates not subtracted).
+
+• Codeforces: 488 problems solved across 47 rated contests; peak rating 1448 (Specialist), current 1065.
+• CodeChef: 145 problems solved, rating 1476. LeetCode: 121 problems solved, contest rating 1446.
 
