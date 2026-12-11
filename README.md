@@ -2,20 +2,21 @@
 
 Personal portfolio of Jaswinder Singh, a Computer Science undergraduate at IIT Bhilai.
 
-A minimal single-page site with a fixed navigation, editorial typography, eight project case studies, five verified live demos and an engineering-decisions section. Project descriptions come from the actual repositories, including what is not finished.
+A single-page site with a continuously animated WebGL aurora background, an editorial layout, eight project case studies, five verified live demos and an engineering-decisions section. Project descriptions come from the actual repositories, including what is not finished.
 
 **Live:** https://jas-thinks.github.io/portfolio/
 
 ## Stack
-React 19 · TypeScript · Vite · Tailwind CSS 4 · Lucide icons
+React 19 · TypeScript · Vite · Tailwind CSS 4 · Framer Motion · Lucide icons · hand-written WebGL fragment shader (no Three.js)
 
 ## Highlights
 - **OpenCS Labs first**: the 12-host teaching platform (nginx, 3 FastAPI replicas, 4 JupyterHub nodes, PostgreSQL) leads the project list, with architecture, contribution, verified results and honest limits.
 - **Live demos only where verified**: NOVA, Outlast Media, BKT, the STT question-bank quiz and the Proximity API open in a new tab. Projects without a public deployment show why instead of a dead link.
 - **Three engineering bullets per featured project**: specific architecture, algorithms, limits and measured results; the archive uses two or three and marks deployments explicitly.
-- **Architecture diagrams** for OpenCS Labs, QubitX, VesselWatch, Nexora, NOVA, Gearbox and AI Pond, drawn as static data-driven SVG.
+- **Architecture diagrams** for OpenCS Labs, QubitX, VesselWatch, Nexora, NOVA, Gearbox and AI Pond, drawn as data-driven SVG.
 - **Engineering case studies** (`src/components/Systems.tsx`): sandbox isolation, a drained-pipe deadlock, a database-level booking invariant, and an evaluation that reports its own failures.
-- **Minimal presentation**: flat surfaces, hairline borders, no WebGL background, no 3D tilt, no scroll-triggered reveals.
+- **Aurora renderer** (`src/components/AuroraBackground.tsx`): a ray-marched, tri-noise volumetric shader rendered at reduced resolution. It adapts its resolution to frame time, pauses when the tab is hidden, falls back to CSS gradients if WebGL is unavailable, and renders a single frame when the visitor prefers reduced motion.
+- **3D tilt cards** (`Tilt.tsx`) with a moving highlight, disabled on touch and for reduced motion.
 - **Accessible**: semantic landmarks, keyboard navigation, focus trapping in the case-study dialog, visible focus states.
 - **Base-path aware** public assets, so the same build works locally at `/` and on GitHub Pages at `/portfolio/`.
 

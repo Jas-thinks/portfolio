@@ -8,7 +8,12 @@ export default function Education() {
       <div className="wrap">
         <Reveal>
           <Tilt className="rounded-3xl" max={4} lift={24}>
-          <div className="card-edge relative overflow-hidden rounded-3xl border border-line px-7 py-12 md:px-16 md:py-16">
+          <div className="card-edge relative overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-[#0c1428]/90 to-[#050816]/90 px-7 py-12 shadow-[0_40px_90px_-40px_rgba(0,0,0,.95)] md:px-16 md:py-16">
+            <svg aria-hidden="true" viewBox="0 0 600 300" className="pointer-events-none absolute -right-20 -top-10 h-[130%] opacity-60" fill="none">
+              <ellipse cx="420" cy="150" rx="260" ry="90" stroke="rgba(160,175,215,.15)" transform="rotate(-20 420 150)" />
+              <ellipse cx="420" cy="150" rx="190" ry="60" stroke="rgba(160,175,215,.12)" transform="rotate(-20 420 150)" />
+              <circle cx="640" cy="90" r="3" fill="#60a5fa" />
+            </svg>
             <p className="eyebrow mb-8 flex items-center gap-4">
               <span className="text-warm">07</span>
               <span className="h-px w-10 bg-line" />

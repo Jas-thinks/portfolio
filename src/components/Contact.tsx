@@ -37,7 +37,14 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative py-32 md:py-48">
+    <section id="contact" className="relative overflow-hidden py-32 md:py-48">
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'radial-gradient(circle, rgba(37,99,235,.18), transparent 62%)' }} />
+      <svg aria-hidden="true" viewBox="0 0 1000 1000" className="orbit-spin pointer-events-none absolute left-1/2 top-1/2 h-[1000px] w-[1000px] -translate-x-1/2 -translate-y-1/2 opacity-60" style={{ ['--d' as string]: '200s' }} fill="none">
+        <circle cx="500" cy="500" r="330" stroke="rgba(160,175,215,.09)" />
+        <circle cx="500" cy="500" r="480" stroke="rgba(160,175,215,.07)" strokeDasharray="2 8" />
+        <circle cx="830" cy="500" r="3.5" fill="#60a5fa" />
+      </svg>
+
       <div className="wrap relative">
         <Reveal>
           <p className="eyebrow mb-8 flex items-center gap-4">

@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { codeforcesHistory as h, platforms } from '../data/cp'
 import Reveal from './Reveal'
@@ -5,6 +6,7 @@ import Tilt from './Tilt'
 import SectionHead from './SectionHead'
 
 function RatingCurve() {
+  const reduce = useReducedMotion()
   const W = 640
   const H = 260
   const pad = { l: 40, r: 16, t: 20, b: 26 }
@@ -33,12 +35,16 @@ function RatingCurve() {
         </g>
       ))}
       <path d={`${d} L${x(h.length - 1)},${H - pad.b} L${x(0)},${H - pad.b} Z`} fill="url(#area)" />
-      <path
+      <motion.path
         d={d}
         fill="none"
         stroke="#a5d8ff"
         strokeWidth="1.6"
         strokeLinejoin="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
       />
       <circle cx={x(peak)} cy={y(h[peak])} r="4" fill="#050816" stroke="#fff" strokeWidth="1.5" />
       <text x={x(peak) - 10} y={y(h[peak]) - 10} textAnchor="end" className="fill-ink" style={{ font: '11px var(--font-mono)' }}>
