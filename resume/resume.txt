@@ -7,13 +7,6 @@ PROFESSIONAL SUMMARY
 Computer Science undergraduate at IIT Bhilai (2027) building backend systems and evaluated LLM pipelines. Deployed
 nginx/FastAPI services with PostgreSQL, implemented concurrency-safe storage and sandboxed grading, and built retrieval/NLI
 pipelines with reproducible evaluation. Seeking SDE, backend or AI engineering internships.
-TECHNICAL SKILLS
-• Languages: C++17, Python, TypeScript/JavaScript, SQL.
-• Backend and Systems: FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux;
-  multi-node deployment, database constraints, transactional outbox, idempotency, caching, rate limiting, sandbox isolation.
-• AI/ML: PyTorch, Transformers, NLP, LLM applications, RAG (hybrid retrieval, RRF, cross-encoder reranking), NLI
-  faithfulness, LoRA fine-tuning, model evaluation.
-• Web and Testing: React 19, Next.js, Tailwind CSS, Vite; pytest, integration tests, differential fuzzing.
 SELECTED PROJECTS
 
 OpenCS Labs                                                               Team project | 11/12 commits | campus deployment
@@ -52,6 +45,13 @@ GitHub | Architecture | API
   sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
 • Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest disagreeing
   input, and an output-flood deadlock was fixed and regression-tested.
+TECHNICAL SKILLS
+• Languages: C++17, Python, TypeScript/JavaScript, SQL.
+• Backend and Systems: FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux;
+  multi-node deployment, database constraints, transactional outbox, idempotency, caching, rate limiting, sandbox isolation.
+• AI/ML: PyTorch, Transformers, NLP, LLM applications, RAG (hybrid retrieval, RRF, cross-encoder reranking), NLI
+  faithfulness, LoRA fine-tuning, model evaluation.
+• Web and Testing: React 19, Next.js, Tailwind CSS, Vite; pytest, integration tests, differential fuzzing.
 EDUCATION
 Indian Institute of Technology Bhilai                                                                      2023–2027
 B.Tech in Computer Science and Engineering                                                              Bhilai, India
