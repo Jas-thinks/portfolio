@@ -3,11 +3,10 @@
                                        Software Engineering | Backend Systems | AI/ML
                          Email | +91 98551 39699 | jas-thinks.github.io/portfolio | GitHub | LinkedIn
                                                Codeforces | LeetCode | CodeChef
-
-EDUCATION
-Indian Institute of Technology Bhilai                                                                      2023–2027
-B.Tech in Computer Science and Engineering                                                              Bhilai, India
-Coursework: Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, Compiler Design, AI, NLP.
+PROFESSIONAL SUMMARY
+Computer Science undergraduate at IIT Bhilai (2027) building backend systems and evaluated LLM pipelines. Deployed
+nginx/FastAPI services with PostgreSQL, implemented concurrency-safe storage and sandboxed grading, and built retrieval/NLI
+pipelines with reproducible evaluation. Seeking SDE, backend or AI engineering internships.
 TECHNICAL SKILLS
 • Languages: C++17, Python, TypeScript/JavaScript, SQL.
 • Backend and Systems: FastAPI, REST APIs, PostgreSQL (+pgvector), Redis, nginx, Docker, GitHub Actions, Linux;
@@ -53,9 +52,13 @@ GitHub | Architecture | API
   sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
 • Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest disagreeing
   input, and an output-flood deadlock was fixed and regression-tested.
+EDUCATION
+Indian Institute of Technology Bhilai                                                                      2023–2027
+B.Tech in Computer Science and Engineering                                                              Bhilai, India
+Coursework: Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, Compiler Design, AI, NLP.
 COMPETITIVE PROGRAMMING AND ACHIEVEMENTS
 • Codeforces: 488 distinct problems solved across 47 rated contests; peak rating 1448 (Specialist), current 1065.
-• CodeChef: 145 problems solved; rating 1476, highest 1497 (20 Nov 2026 snapshot). LeetCode: 121 solved (62 Easy, 52
-  Medium, 7 Hard); contest rating 1446.
-• 754 problems solved across the three platforms (distinct per platform; cross-platform duplicates not subtracted).
+• CodeChef: 145 problems solved; rating 1476, highest 1497 (20 Nov 2026 snapshot). LeetCode: 121 solved (62 Easy,
+  52 Medium, 7 Hard); contest rating 1446. 754 problems solved across the three platforms (distinct per platform;
+  cross-platform duplicates not subtracted).
 
