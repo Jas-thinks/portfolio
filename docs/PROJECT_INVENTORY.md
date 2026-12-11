@@ -31,8 +31,8 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | [`SYSTEM_DESIGN-PROXIMITY-API`](https://github.com/Jas-thinks/SYSTEM_DESIGN-PROXIMITY-API) | Python, FastAPI, BFS | CS559 systems-design lab | No |
 | [`CHAT-Application`](https://github.com/Jas-thinks/CHAT-Application) | Flask-SocketIO, SQLite, Fernet | Real-time encrypted group chat | No |
 | [`STT_END_SEMESTER_PROJECT`](https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT) | JavaScript, JSON | Interview question bank + prep app | No |
-| [`BKT`](https://github.com/Jas-thinks/BKT) | Next.js, TypeScript, Supabase | Local business site, Vercel | No |
-| [`Outlast-Media`](https://github.com/Jas-thinks/Outlast-Media) | React, TypeScript, Vite | Agency marketing site | No |
+| [`BKT`](https://github.com/Jas-thinks/BKT) | Next.js, TypeScript, Supabase | Local business site with a Vercel configuration; the old deployment URL does not respond | No |
+| [`Outlast-Media`](https://github.com/Jas-thinks/Outlast-Media) | React, TypeScript, Vite | Agency marketing site; Vercel/Netlify configuration present, no live deployment | No |
 
 ## Deployment blockers
 
@@ -51,6 +51,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 - OpenCS Labs and VesselWatch were only in the archive. Both are now featured; OpenCS leads.
 - The CP snapshot was from 20 Nov. It was refreshed to 11 Dec with per-platform dates.
 - The project count changed from 6 featured + 9 archive to 8 featured + 7 archive (15 project repositories total).
+- The GitHub profile README called NOVA private, linked the portfolio source instead of the live site, and listed OpenCS last. It now leads with OpenCS, links the live portfolio and resume, and uses the 11 Dec CP figures.
 
 ## Claims deliberately not made
 

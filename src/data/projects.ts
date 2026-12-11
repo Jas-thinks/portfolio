@@ -377,14 +377,14 @@ export const archive: ArchiveItem[] = [
   {
     title: 'Bunty Ki Tapree',
     kind: 'Website · local business',
-    note: 'Website for a local chai stall: menu, daily deals, community updates and an admin login. Next.js, deployed on Vercel.',
+    note: 'Website for a local chai stall: menu, daily deals, community updates and an admin login. Next.js with a Vercel configuration; the old deployment URL currently does not respond.',
     stack: ['Next.js', 'TypeScript'],
     repo: 'https://github.com/Jas-thinks/BKT',
   },
   {
     title: 'Outlast Media',
     kind: 'Website · creative agency',
-    note: 'Marketing site for a creative media agency, built as a React single-page app with Vite and configured for Vercel/Netlify.',
+    note: 'Marketing site for a creative media agency, built as a React single-page app with Vite and configured for Vercel/Netlify. The old deployment URL returns 404.',
     stack: ['React', 'TypeScript', 'Vite'],
     repo: 'https://github.com/Jas-thinks/Outlast-Media',
   },
