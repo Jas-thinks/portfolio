@@ -344,9 +344,10 @@ export const projects: Project[] = [
     visual: 'pond',
     stack: ['Python', 'FastAPI', 'Leaflet', 'OpenStreetMap', 'DEM / GeoTIFF'],
     repo: 'https://github.com/Jas-thinks/AI-POND-RECOMMENDATION',
+    demo: 'https://pond-public.vercel.app',
     role: 'Geospatial backend',
     contribution: 'Owned terrain processing, hydrology, exclusion rules, TOPSIS ranking, FastAPI and the Leaflet frontend.',
-    status: 'Preliminary planning tool',
+    status: 'Live demo · preliminary planning tool',
     problem:
       'Choosing where to dig a village pond means judging slope, drainage, catchment, land use and who can actually reach it.',
     architecture:
@@ -362,7 +363,6 @@ export const projects: Project[] = [
     results: [
       'No ground-truth validation yet: the validation script exists but its coordinate list is empty.',
     ],
-    demoNote: 'No public demo: the analysis needs uploaded terrain data and a field survey.',
     explore: 'The README walks the analysis workflow stage by stage.',
     honest:
       'No soil data. Ground-truth validation script exists but its coordinate list is still empty, so ranking accuracy is unvalidated. Field survey required.',

@@ -1,8 +1,8 @@
                                            Jaswinder Singh
                         B.Tech Computer Science and Engineering | IIT Bhilai | 2023–2027
-                                 Email | +91 98551 39699 | Portfolio | GitHub | LinkedIn
-                                           Codeforces | LeetCode | CodeChef
-                              Live Demos: NOVA | Proximity API | BKT | Outlast Media
+                               Email | +91 98551 39699 | Portfolio | GitHub | LinkedIn
+                                         Codeforces | LeetCode | CodeChef
+                         Live Demos: NOVA | AI Pond | Proximity API | BKT | Outlast Media
 
 PROFESSIONAL SUMMARY
 
@@ -10,19 +10,19 @@ Computer Science undergraduate at IIT Bhilai (2027) building backend systems and
 SDE or AI engineering internships with hands-on FastAPI, PostgreSQL and retrieval experience.
 PROJECTS
 
-OpenCS Labs                                                                                Multi-node teaching platform
+OpenCS Labs                                                                             Multi-node teaching platform
 GitHub
 • Deployed a 12-host native topology with nginx, 3 FastAPI replicas, 4 JupyterHub nodes and PostgreSQL 16; wrote a
   local spawner for isolated per-user homes without OS accounts.
 • Implemented content-addressed notebook snapshots, 409-safe autosave and fail-closed sandboxed grading; added a
   database outbox worker and 15 backend test modules.
-QubitX                                                                                             LLM and NLP tutor
+QubitX                                                                                           LLM and NLP tutor
 GitHub
 • Built hybrid dense + full-text retrieval with reciprocal rank fusion and cross-encoder reranking (MRR@10 0.796,
   Recall@5 0.873 on 104 questions) plus an out-of-scope decline gate.
 • Added a cascade intent router (macro-F1 0.963), T5/Qwen-LoRA text-to-circuit parsers (0.680/0.660 execution
   accuracy) and NLI faithfulness checks; shipped a reproducible evaluation harness.
-NOVA                                                                                          Compiler and SQL engine
+NOVA                                                                                       Compiler and SQL engine
 Live Demo | GitHub
 • Built a hand-written lexer, canonical LR(1) parser, three-address IR/CFG/SSA, seven optimization passes, a bytecode
   VM and an x86-64 backend; the SQL engine matched SQLite on 4,910 queries.
@@ -34,7 +34,7 @@ GitHub
   queue and a sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
 • Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest
   disagreeing input, and an output-flood deadlock was fixed and regression-tested.
-VesselWatch                                                                                Oil-spill detection ML system
+VesselWatch                                                                             Oil-spill detection ML system
 GitHub
 • Built backend/API components for an event-driven AIS → Kafka → Transformer contrastive encoder + FAISS →
   SAR trigger pipeline with Airflow and YOLOv8.

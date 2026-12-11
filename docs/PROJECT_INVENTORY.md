@@ -7,7 +7,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 - 17 public repositories on [github.com/Jas-thinks](https://github.com/Jas-thinks), no forks and no stars.
 - 8 featured case studies on the portfolio; 6 more presented in the archive.
 - No tracked secrets in any inspected repository. One local-only, gitignored operations file contains shared lab credentials; it is untracked and returns 404 on GitHub. It must stay local, and those shared lab credentials should be rotated after the course.
-- Four verified public project demos: **NOVA**, **Outlast Media**, **BKT** and the **Proximity API**, plus the portfolio itself. Everything else has no public deployment; the blockers are recorded below. No demo links were invented.
+- Five verified public project demos: **NOVA**, **AI Pond**, **Outlast Media**, **BKT** and the **Proximity API**, plus the portfolio itself. Everything else has no public deployment; the blockers are recorded below. No demo links were invented.
 
 ## Featured projects
 
@@ -20,7 +20,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | [`nova-compiler`](https://github.com/Jas-thinks/nova-compiler) | NOVA language compiler + SQL engine, VM and x86-64 backend | Public C++ repository; fuzzing and SQLite differential results documented. Vercel deployment exposes the real `novac` compiler through a serverless API | Solo | **Yes** — https://nova-compiler-psi.vercel.app | Yes |
 | [`lstm-code-backdoor-detection`](https://github.com/Jas-thinks/lstm-code-backdoor-detection) | Backdoor attacks and detectors for code models | Results recorded per run; single-seed limitations documented | Team of three; one workstream presented | No. Streamlit viewer not hosted | Yes (one project slot) |
 | [`gearbox`](https://github.com/Jas-thinks/gearbox) | Peer-to-peer camera gear rental as a distributed system | Postgres exclusion constraint, idempotency, outbox/SQS, Terraform | Solo | No. AWS-ready but not deployed | Yes |
-| [`AI-POND-RECOMMENDATION`](https://github.com/Jas-thinks/AI-POND-RECOMMENDATION) | Geospatial pond-site ranking | Priority-flood, D8, catchments, TOPSIS; validation script acknowledged as empty | Solo | No. Needs uploaded terrain data | Portfolio only |
+| [`AI-POND-RECOMMENDATION`](https://github.com/Jas-thinks/AI-POND-RECOMMENDATION) | Geospatial pond-site ranking | Priority-flood, D8, catchments, TOPSIS; validation script acknowledged as empty | Solo | **Yes** — https://pond-public.vercel.app | Portfolio only |
 
 ## Archive
 
@@ -48,7 +48,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 | Nexora | No public URL | Docker host, Postgres+pgvector, Redis and sandbox executor |
 | Interview Prep Platform | No public URL | Needs MongoDB, a Judge0 service and an Express server; no free credentials/account configured |
 | Encrypted Group Chat | No public URL | Flask-SocketIO needs a long-lived WebSocket host; Vercel serverless does not support it |
-| AI Pond | Deployment attempted; runtime blocked | Vercel build succeeded, but the function failed to import `rasterio`: `libexpat.so.1` is missing in the runtime. Requires a host with GDAL system libraries |
+| AI Pond | **Live** — https://pond-public.vercel.app | FastAPI app + static frontend; `/health` returns 200 and the offline `/api/demo` pipeline completed with real terrain output |
 | Gearbox / backdoor / Network Science | No public URL | AWS services, a Streamlit host/GPU, or a report-only deliverable; deployments would require accounts or billable resources |
 
 ## Corrections made during the audit
@@ -60,6 +60,7 @@ Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim sour
 - The GitHub profile README called NOVA private, linked the portfolio source instead of the live site, and listed OpenCS last. It now leads with OpenCS, links the live portfolio and resume, and uses the 11 Dec CP figures.
 - Deployment audit found live Vercel projects not exposed by GitHub homepage fields: NOVA (serverless compiler API) and Outlast Media. Both are linked as Live Demo actions. BKT was initially protected by Vercel Authentication; a new public deployment now exists.
 - Deployed two more projects on free Vercel tiers: Proximity API (FastAPI service) and BKT (public Next.js deployment with Supabase env vars). Both were tested; BKT's dataset is empty.
+- AI Pond was deployed to Vercel after bundling an older-glibc `libexpat` and moving caches/generated files to `/tmp`. `/health` and `/api/demo` are verified.
 
 ## Requested projects not found
 
