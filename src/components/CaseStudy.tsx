@@ -82,17 +82,33 @@ export default function CaseStudy({ project, onClose }: { project: Project | nul
             </div>
 
             <Block title="The problem"><p className="text-silver leading-relaxed">{project.problem}</p></Block>
+            <Block title="Architecture"><p className="text-silver leading-relaxed">{project.architecture}</p></Block>
             <Block title="What I built">
               <ul className="space-y-2.5 text-silver">
                 {project.built.map((b) => (<li key={b} className="flex gap-3 leading-relaxed"><span className="mt-2.5 h-px w-3 shrink-0 bg-indigo" />{b}</li>))}
               </ul>
             </Block>
-            <Block title="What was interesting">
+            <Block title="My contribution"><p className="text-silver leading-relaxed">{project.contribution}</p></Block>
+            <Block title="Engineering challenges">
               <ul className="space-y-2.5 text-silver">
                 {project.interesting.map((b) => (<li key={b} className="flex gap-3 leading-relaxed"><span className="mt-2.5 h-px w-3 shrink-0 bg-indigo" />{b}</li>))}
               </ul>
             </Block>
+            <Block title="Verified results">
+              <ul className="space-y-2.5 text-silver">
+                {project.results.map((b) => (<li key={b} className="flex gap-3 leading-relaxed"><span className="mt-2.5 h-px w-3 shrink-0 bg-warm" />{b}</li>))}
+              </ul>
+            </Block>
             <Block title="Where it falls short"><p className="text-silver leading-relaxed">{project.honest}</p></Block>
+            <Block title="Live demo">
+              {project.demo ? (
+                <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-primary">
+                  Open live demo <ArrowUpRight size={14} />
+                </a>
+              ) : (
+                <p className="text-silver leading-relaxed">{project.demoNote ?? 'No public demo.'}</p>
+              )}
+            </Block>
             <Block title="What to explore"><p className="text-silver leading-relaxed">{project.explore}</p></Block>
             <Block title="Stack">
               <p className="font-mono text-[0.78rem] leading-relaxed text-silver">{project.stack.join('  ·  ')}</p>

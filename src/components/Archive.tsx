@@ -36,7 +36,7 @@ function Card({ a, i }: { a: ArchiveItem; i: number }) {
           className="card-edge group relative flex h-full min-h-[320px] flex-col overflow-hidden rounded-2xl border border-line bg-gradient-to-b from-[#0c1428]/90 to-[#080d1c]/95 p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,.9)] transition-colors hover:border-indigo/40"
         >
           <div className="flex items-start justify-between">
-            <span className="eyebrow">{String(i + 7).padStart(2, '0')}</span>
+            <span className="eyebrow">{String(i + 9).padStart(2, '0')}</span>
             <ArrowUpRight size={18} className="text-dim transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
           </div>
           <Sky seed={i + 2} />

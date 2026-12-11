@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { nav, site } from '../data/site'
+import { asset } from '../lib/asset'
 import { GithubIcon } from './icons'
 
 export default function Navbar({ resume }: { resume: boolean }) {
@@ -79,7 +80,7 @@ export default function Navbar({ resume }: { resume: boolean }) {
             <GithubIcon size={18} />
           </a>
           {resume && (
-            <a href="/resume.pdf" target="_blank" rel="noreferrer" className="hidden rounded-full border border-line px-3.5 py-1.5 text-[0.82rem] transition-colors hover:border-indigo/50 sm:inline-block">
+            <a href={asset('resume.pdf')} target="_blank" rel="noreferrer" className="hidden rounded-full border border-line px-3.5 py-1.5 text-[0.82rem] transition-colors hover:border-indigo/50 sm:inline-block">
               Resume
             </a>
           )}
@@ -117,7 +118,7 @@ export default function Navbar({ resume }: { resume: boolean }) {
               ))}
               {resume && (
                 <li className="pt-6">
-                  <a href="/resume.pdf" target="_blank" rel="noreferrer" className="btn btn-primary">
+                  <a href={asset('resume.pdf')} target="_blank" rel="noreferrer" className="btn btn-primary">
                     Resume
                   </a>
                 </li>

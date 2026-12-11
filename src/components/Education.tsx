@@ -1,5 +1,6 @@
 import Reveal from './Reveal'
 import Tilt from './Tilt'
+import { asset } from '../lib/asset'
 
 export default function Education() {
   return (
@@ -14,13 +15,13 @@ export default function Education() {
               <circle cx="640" cy="90" r="3" fill="#60a5fa" />
             </svg>
             <p className="eyebrow mb-8 flex items-center gap-4">
-              <span className="text-warm">06</span>
+              <span className="text-warm">07</span>
               <span className="h-px w-10 bg-line" />
               Education
             </p>
             <div className="relative grid items-end gap-8 md:grid-cols-12">
               <div className="flex items-center gap-6 md:col-span-8">
-                <img src="/assets/iit-bhilai-logo.webp" width={104} height={104} loading="lazy" alt="Emblem of the Indian Institute of Technology Bhilai" className="hidden h-[104px] w-[104px] shrink-0 rounded-full ring-1 ring-line sm:block" />
+                <img src={asset('assets/iit-bhilai-logo.webp')} width={104} height={104} loading="lazy" alt="Emblem of the Indian Institute of Technology Bhilai" className="hidden h-[104px] w-[104px] shrink-0 rounded-full ring-1 ring-line sm:block" />
                 <div>
                 <h2 className="text-[clamp(1.9rem,4.4vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.03em]">
                   Indian Institute of <span className="serif-i text-silver">Technology Bhilai</span>

@@ -2,24 +2,62 @@
 
 Personal portfolio of Jaswinder Singh, a Computer Science undergraduate at IIT Bhilai.
 
-A single-page site with a continuously animated WebGL aurora background, an editorial layout, and case studies for six projects plus nine more in an archive. Project descriptions come from the actual repositories, including what is not finished.
+A single-page site with a continuously animated WebGL aurora background, an editorial layout, eight project case studies, and an engineering-decisions section. Project descriptions come from the actual repositories, including what is not finished.
+
+**Live:** https://jas-thinks.github.io/portfolio/
 
 ## Stack
 React 19 · TypeScript · Vite · Tailwind CSS 4 · Framer Motion · Lucide icons · hand-written WebGL fragment shader (no Three.js)
 
 ## Highlights
+- **OpenCS Labs first**: the 12-host teaching platform (nginx, 3 FastAPI replicas, 4 JupyterHub nodes, PostgreSQL) leads the project list, with architecture, contribution, verified results and honest limits.
+- **Architecture diagrams** for OpenCS Labs, QubitX, VesselWatch, Nexora, NOVA, Gearbox and AI Pond, drawn as data-driven SVG (no screenshots of imagined systems).
+- **Engineering case studies** (`src/components/Systems.tsx`): sandbox isolation, a drained-pipe deadlock, a database-level booking invariant, and an evaluation that reports its own failures.
+- **Data-driven content** in `src/data/`: projects, courses and competitive-programming stats, with per-platform dates.
 - **Aurora renderer** (`src/components/AuroraBackground.tsx`): a ray-marched, tri-noise volumetric shader rendered at reduced resolution. It adapts its resolution to frame time, pauses when the tab is hidden, falls back to CSS if WebGL is unavailable, and renders a single frame when the visitor prefers reduced motion.
 - **3D tilt cards** (`Tilt.tsx`) with a moving highlight, disabled on touch and for reduced motion.
 - **Accessible**: semantic landmarks, keyboard navigation, focus trapping in the case-study dialog, visible focus states.
-- **Data-driven content** in `src/data/`: projects, courses and competitive-programming stats (a dated snapshot from public profile APIs).
+- **Base-path aware** public assets, so the same build works locally at `/` and on GitHub Pages at `/portfolio/`.
 
 ## Run
 ```bash
 npm install
 npm run dev       # development
 npm run build     # type-check and production build into dist/
+npm run preview   # serve dist/
 ```
-Add a PDF at `public/resume.pdf` and the Resume buttons appear automatically.
+
+## Deployment
+Pushes to `main` build and deploy to GitHub Pages through `.github/workflows/deploy.yml`. `vite.config.ts` sets `base: '/portfolio/'` when `GITHUB_ACTIONS` is set.
+
+## Resume
+Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
+
+| File | Purpose |
+|---|---|
+| `resume/resume.tex` | single-page LaTeX source |
+| `resume/resume.pdf` | compiled PDF (also copied to `public/resume.pdf`) |
+| `resume/resume.docx` | editable Word document (generated with Pandoc) |
+| `resume/resume.txt` | plain-text ATS version (`pdftotext -layout`) |
+
+Rebuild with:
+```bash
+cd resume
+pdflatex resume.tex && pdflatex resume.tex
+pdftotext -layout resume.pdf resume.txt
+pandoc resume.tex -o resume.docx
+cp resume.pdf ../public/resume.pdf
+```
+
+## Content provenance
+- Competitive-programming figures were read on 11 Dec 2026 from the Codeforces API, LeetCode GraphQL and the CodeChef profile page. CodeChef rating is a 20 Nov 2026 snapshot; its solved count was confirmed on 11 Dec.
+- Project claims come from each repository's README, docs and recorded results. The `honest` field in `src/data/projects.ts` records what is not done or not verified.
+- VesselWatch is a team project. The backend contribution is user-reported: the shared repository's commits are attributed to teammates because the team pair-programmed on shared laptops.
+- No invented metrics, users, ratings, deployments or awards. Demo links are shown only when a real public URL exists.
+
+## Docs
+- `docs/PROJECT_INVENTORY.md` — repository-by-repository audit, deployment blockers and resume inclusion.
+- `LEARNING_PLAN.md` — the December 2026 plan to be able to defend every claim.
 
 ## Credits
 The IIT Bhilai emblem is from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Logo_IIT_Bhilai.png) (CC BY-SA 4.0) and remains a mark of IIT Bhilai.

@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import type { VisualKind } from '../data/projects'
+import { asset } from '../lib/asset'
 
 const mono = { font: '14px var(--font-mono)' } as const
 const sub = { font: '11.5px var(--font-mono)' } as const
@@ -26,6 +27,58 @@ function Flow({ d }: { d: string }) {
 const FlowCss = () => (
   <style>{`.flow{animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-34}}@media (prefers-reduced-motion:reduce){.flow{animation:none}}`}</style>
 )
+
+function OpenCS() {
+  return (
+    <svg viewBox="0 0 640 400" className="h-full w-full" role="img" aria-label="OpenCS Labs deployment: browser to nginx frontend and load balancer, three FastAPI backends, four JupyterHub nodes, PostgreSQL and a separate grading sandbox.">
+      <FlowCss />
+      <Flow d="M84 200 H112" /><Flow d="M216 200 H244" />
+      <Flow d="M334 200 C352 200 352 68 370 68" /><Flow d="M334 200 C352 200 352 178 370 178" /><Flow d="M334 200 C352 200 352 288 370 288" />
+      <Flow d="M480 68 C506 68 506 58 530 58" /><Flow d="M480 178 C506 178 506 168 530 168" /><Flow d="M480 288 C506 288 506 278 530 278" />
+      <Flow d="M480 288 C520 288 520 338 530 338" />
+      <Flow d="M348 338 H216" />
+      <Box x={0} y={175} w={84} h={50} label="Browser" />
+      <Box x={112} y={175} w={104} h={50} label="nginx SPA" note="/api proxy" />
+      <Box x={244} y={175} w={90} h={50} label="nginx LB" hot />
+      <Box x={370} y={40} w={110} h={56} label="FastAPI 1" note="uvicorn" hot />
+      <Box x={370} y={150} w={110} h={56} label="FastAPI 2" note="uvicorn" hot />
+      <Box x={370} y={260} w={110} h={56} label="FastAPI 3" note="uvicorn" hot />
+      <Box x={530} y={32} w={100} h={52} label="Hub 1" note="local spawner" />
+      <Box x={530} y={142} w={100} h={52} label="Hub 2" note="local spawner" />
+      <Box x={530} y={252} w={100} h={52} label="Hub 3" note="local spawner" />
+      <Box x={530} y={320} w={100} h={52} label="Hub 4" note="local spawner" />
+      <Box x={244} y={310} w={104} h={56} label="grader" note="no network" hot />
+      <Box x={112} y={310} w={104} h={56} label="Postgres" note="system of record" />
+      <text x={0} y={392} className="fill-dim" style={cap}>12 hosts · native process supervision · no Kubernetes at runtime</text>
+    </svg>
+  )
+}
+
+function Vessel() {
+  return (
+    <svg viewBox="0 0 640 400" className="h-full w-full" role="img" aria-label="VesselWatch pipeline: AIS WebSocket to Kafka, a Transformer contrastive encoder with FAISS, a trigger bridge, Airflow with Sentinel-1 and YOLOv8, and an incident state store.">
+      <FlowCss />
+      <Flow d="M100 56 H130" /><Flow d="M214 56 H244" /><Flow d="M372 56 H402" /><Flow d="M498 56 H528" />
+      <Flow d="M244 82 V150" /><Flow d="M372 176 H402" /><Flow d="M498 176 H528" />
+      <Flow d="M584 82 C584 118 500 130 450 150" />
+      <Box x={0} y={30} w={100} h={52} label="AIS" note="WebSocket" />
+      <Box x={130} y={30} w={84} h={52} label="Kafka" note="raw → clean" />
+      <Box x={244} y={30} w={128} h={52} label="detector" note="contrastive + FAISS" hot />
+      <Box x={402} y={30} w={96} h={52} label="trigger" note="score · geofence" />
+      <Box x={528} y={30} w={112} h={52} label="Airflow" note="Kafka sensor" hot />
+      <Box x={244} y={150} w={128} h={52} label="Sentinel-1" note="search · download" />
+      <Box x={402} y={150} w={96} h={52} label="YOLOv8" note="SAR inference" />
+      <Box x={528} y={150} w={112} h={52} label="incidents" note="state store" />
+      <text x={0} y={86} className="fill-dim" style={cap}>TASKING BUDGET</text>
+      <text x={0} y={104} className="fill-silver" style={sub}>score + geofence + cooldown</text>
+      <text x={0} y={260} className="fill-dim" style={cap}>TOPIC CONTRACT</text>
+      <text x={0} y={282} className="fill-silver" style={sub}>ais.raw → ais.cleaned</text>
+      <text x={0} y={302} className="fill-silver" style={sub}>→ ais.features → anomalies</text>
+      <text x={0} y={322} className="fill-silver" style={sub}>→ sar.trigger</text>
+      <text x={0} y={370} className="fill-dim" style={cap}>Team B.Tech project · backend contribution is user-reported, not in Git history</text>
+    </svg>
+  )
+}
 
 function Nexora() {
   return (
@@ -193,10 +246,10 @@ function Nova() {
     >
       <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }} className="absolute inset-0">
         <div className="absolute left-0 top-[4%] w-[88%] overflow-hidden rounded-xl border border-line shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)]">
-          <img src="/projects/nova-optimizer.webp" alt="NOVA studio: Optimization Laboratory showing per-pass transformation counts, before and after IR size, and verified preserved semantics." loading="lazy" width={1400} height={875} className="block w-full" />
+          <img src={asset('projects/nova-optimizer.webp')} alt="NOVA studio: Optimization Laboratory showing per-pass transformation counts, before and after IR size, and verified preserved semantics." loading="lazy" width={1400} height={875} className="block w-full" />
         </div>
         <div className="absolute bottom-[2%] right-0 w-[56%] overflow-hidden rounded-xl border border-line shadow-[0_30px_80px_-20px_rgba(0,0,0,.95)] [transform:translateZ(60px)]">
-          <img src="/projects/nova-playground.webp" alt="NOVA compiler playground with source editor and program output." loading="lazy" width={1400} height={875} className="block w-full" />
+          <img src={asset('projects/nova-playground.webp')} alt="NOVA compiler playground with source editor and program output." loading="lazy" width={1400} height={875} className="block w-full" />
         </div>
       </motion.div>
     </div>
@@ -205,6 +258,8 @@ function Nova() {
 
 export default function Visual({ kind }: { kind: VisualKind }) {
   switch (kind) {
+    case 'opencs': return <OpenCS />
+    case 'vessel': return <Vessel />
     case 'nexora': return <Nexora />
     case 'nova': return <Nova />
     case 'qubitx': return <QubitX />

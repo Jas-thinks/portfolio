@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { site } from '../data/site'
+import { asset } from '../lib/asset'
 import { GithubIcon } from './icons'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -81,7 +82,7 @@ export default function Hero({ resume }: { resume: boolean }) {
               <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-aurora" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-aurora" />
             </span>
-            2023 — 2027 · Open to SDE internships and roles
+            2023 — 2027 · Open to SDE and AI engineering internships
           </motion.p>
 
           <h1 className="name-3d text-[clamp(3.4rem,10.2vw,9rem)] font-medium leading-[0.92] tracking-[-0.045em]">
@@ -98,7 +99,7 @@ export default function Hero({ resume }: { resume: boolean }) {
             transition={{ duration: 1, delay: 0.9, ease }}
             className="mt-8 flex items-center gap-3"
           >
-            <img src="/assets/iit-bhilai-logo.webp" width={36} height={36} alt="IIT Bhilai emblem" className="h-9 w-9 rounded-full ring-1 ring-line" />
+            <img src={asset('assets/iit-bhilai-logo.webp')} width={36} height={36} alt="IIT Bhilai emblem" className="h-9 w-9 rounded-full ring-1 ring-line" />
             <p className="eyebrow leading-relaxed !text-silver">
               Computer Science &amp; Engineering
               <br />
@@ -112,8 +113,8 @@ export default function Hero({ resume }: { resume: boolean }) {
             transition={{ duration: 1, delay: 1.05, ease }}
             className="mt-7 max-w-xl text-[clamp(1.05rem,1.7vw,1.3rem)] leading-relaxed text-ink/85"
           >
-            Exploring the intersection of algorithms, intelligent systems, and software engineering. I enjoy turning
-            complex problems into things that work.
+            I build backend systems and AI tools: multi-node services, databases that enforce their own invariants, and
+            LLM pipelines that are evaluated rather than assumed.
           </motion.p>
 
           <motion.div
@@ -129,7 +130,7 @@ export default function Hero({ resume }: { resume: boolean }) {
               <GithubIcon size={16} /> GitHub <ArrowUpRight size={14} className="opacity-60" />
             </a>
             {resume && (
-              <a href="/resume.pdf" target="_blank" rel="noreferrer" className="btn bg-void/40 backdrop-blur-sm">
+              <a href={asset('resume.pdf')} target="_blank" rel="noreferrer" className="btn bg-void/40 backdrop-blur-sm">
                 <FileText size={16} /> Resume
               </a>
             )}
@@ -152,8 +153,8 @@ export default function Hero({ resume }: { resume: boolean }) {
               style={{ boxShadow: '0 50px 90px -20px rgba(0,0,0,.9), 0 0 70px -30px rgba(96,165,250,.3)' }}
             >
               <img
-                src="/assets/jaswinder.webp"
-                srcSet="/assets/jaswinder-sm.webp 480w, /assets/jaswinder.webp 900w"
+                src={asset('assets/jaswinder.webp')}
+                srcSet={`${asset('assets/jaswinder-sm.webp')} 480w, ${asset('assets/jaswinder.webp')} 900w`}
                 sizes="(min-width: 768px) 420px, 260px"
                 width={900}
                 height={900}

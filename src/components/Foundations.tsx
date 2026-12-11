@@ -71,7 +71,7 @@ export default function Foundations() {
     <section id="foundations" className="relative py-28 md:py-36">
       <div className="wrap">
         <SectionHead
-          no="05"
+          no="06"
           label="The foundations"
           title={
             <>

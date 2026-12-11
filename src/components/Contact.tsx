@@ -48,7 +48,7 @@ export default function Contact() {
       <div className="wrap relative">
         <Reveal>
           <p className="eyebrow mb-8 flex items-center gap-4">
-            <span className="text-warm">07</span>
+            <span className="text-warm">08</span>
             <span className="h-px w-10 bg-line" />
             Contact
           </p>

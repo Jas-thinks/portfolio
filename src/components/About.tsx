@@ -24,13 +24,13 @@ export default function About() {
               does with a poisoned example.
             </Reveal>
             <Reveal as="p" delay={0.08}>
-              Most of my learning happens by building. A compiler I wanted to trust ended up with a fuzzer. A tutor that
-              sounded too sure of itself ended up with a faithfulness checker. I like projects where theory and
-              implementation have to agree, and where it is fine to write down what didn't work.
+              Most of my learning happens by building. A teaching platform with no Kubernetes ended up running on a native
+              multi-node deployment. A tutor that sounded too sure of itself ended up with a faithfulness checker. I like
+              projects where theory and implementation have to agree, and where it is fine to write down what didn't work.
             </Reveal>
             <Reveal as="p" delay={0.16}>
-              Right now I'm working toward becoming a stronger engineer and preparing for SDE roles and internships. More
-              systems, more problems, more things shipped.
+              Right now I'm working toward backend, systems and AI engineering roles: more distributed systems, more LLM
+              evaluation, more things shipped and measured.
             </Reveal>
           </div>
 

@@ -1,0 +1,62 @@
+# Project inventory and audit
+
+Audited 11 Dec 2026. Public repositories only. The goal is a claim-by-claim source of truth for the portfolio and resume.
+
+## Summary
+
+- 17 public repositories on [github.com/Jas-thinks](https://github.com/Jas-thinks), no forks and no stars.
+- 8 featured case studies on the portfolio; 7 more in the archive; 15 project repositories in total (the other two are this portfolio and the profile README).
+- No tracked secrets in any inspected repository. One local-only, gitignored operations file contains shared lab credentials; it is untracked and returns 404 on GitHub. It must stay local, and those shared lab credentials should be rotated after the course.
+- No project has a public live demo. The blockers are recorded per project below. No demo links were invented.
+
+## Featured projects
+
+| Repository | What it is | Verified evidence | Contribution | Public demo | Resume |
+|---|---|---|---|---|---|
+| [`opencs-labs`](https://github.com/Jas-thinks/opencs-labs) | Multi-user Data Science teaching platform with persistent Jupyter notebooks | 12 commits (11 by Jaswinder), native 12-host deployment docs, 4 JupyterHub nodes, 3 FastAPI replicas, nginx, 15 backend test modules, hardened grader | Deployment + backend (11/12 commits) | No. IIT Bhilai intranet only; unreachable publicly | Yes, first |
+| [`QubitX`](https://github.com/Jas-thinks/QubitX) | Natural-language tutor for quantum computing | 2 commits (solo), full `make eval` report with baselines and ablations, PyTorch/Transformers source | Solo | No. Needs Postgres+pgvector, Redis and local Ollama models | Yes, second |
+| [`oil-spill-detection`](https://github.com/Jas-thinks/oil-spill-detection) | VesselWatch: AIS anomaly detection + Sentinel-1 SAR validation | 68 commits by Aayush, Harsh and Krish; Kafka/Airflow/YOLOv8 pipeline documented | Backend, **user-reported**. Git has zero commits under Jaswinder's identity because the team used shared laptops | No. Needs live AIS, Kafka, Airflow, Sentinel credentials and GPU | Yes, third, with team caveat |
+| [`nexora`](https://github.com/Jas-thinks/nexora) | AI mentor for DSA, competitive programming and system design | 13 commits (solo), 3 API + 2 web replicas, CI/CD to GHCR, sandbox security tests | Solo | No. Needs a VM, Postgres+pgvector and Redis | Yes |
+| [`nova-compiler`](https://github.com/Jas-thinks/nova-compiler) | NOVA language compiler + SQL engine, VM and x86-64 backend | Public C++ repository; fuzzing and SQLite differential results documented | Solo | No. Build locally | Yes |
+| [`lstm-code-backdoor-detection`](https://github.com/Jas-thinks/lstm-code-backdoor-detection) | Backdoor attacks and detectors for code models | Results recorded per run; single-seed limitations documented | Team of three; one workstream presented | No. Streamlit viewer not hosted | Yes (one project slot) |
+| [`gearbox`](https://github.com/Jas-thinks/gearbox) | Peer-to-peer camera gear rental as a distributed system | Postgres exclusion constraint, idempotency, outbox/SQS, Terraform | Solo | No. AWS-ready but not deployed | Yes |
+| [`AI-POND-RECOMMENDATION`](https://github.com/Jas-thinks/AI-POND-RECOMMENDATION) | Geospatial pond-site ranking | Priority-flood, D8, catchments, TOPSIS; validation script acknowledged as empty | Solo | No. Needs uploaded terrain data | Portfolio only |
+
+## Archive
+
+| Repository | Stack | Status | Resume |
+|---|---|---|---|
+| [`interview-prep-platform`](https://github.com/Jas-thinks/interview-prep-platform) | React, Express, MongoDB, Judge0, Monaco | Judged workspace, SM-2, leaderboard, DSA visualizer | No |
+| [`Network-Science58`](https://github.com/Jas-thinks/Network-Science58) | Python, NetworkX, scikit-learn, Power BI | Coursework network analysis across 8 snapshots | No |
+| [`SYSTEM_DESIGN-PROXIMITY-API`](https://github.com/Jas-thinks/SYSTEM_DESIGN-PROXIMITY-API) | Python, FastAPI, BFS | CS559 systems-design lab | No |
+| [`CHAT-Application`](https://github.com/Jas-thinks/CHAT-Application) | Flask-SocketIO, SQLite, Fernet | Real-time encrypted group chat | No |
+| [`STT_END_SEMESTER_PROJECT`](https://github.com/Jas-thinks/STT_END_SEMESTER_PROJECT) | JavaScript, JSON | Interview question bank + prep app | No |
+| [`BKT`](https://github.com/Jas-thinks/BKT) | Next.js, TypeScript, Supabase | Local business site, Vercel | No |
+| [`Outlast-Media`](https://github.com/Jas-thinks/Outlast-Media) | React, TypeScript, Vite | Agency marketing site | No |
+
+## Deployment blockers
+
+| Project | What a real deployment needs | Free-tier verdict |
+|---|---|---|
+| Portfolio | Static build | **Deployed** on GitHub Pages |
+| OpenCS Labs | 12 hosts (or a Kubernetes cluster), PostgreSQL, JupyterHub, persistent per-user storage, nginx | Not feasible free. The verified deployment is the IIT Bhilai intranet; the public site describes it and does not link a dead URL |
+| QubitX | Postgres+pgvector, Redis, Ollama models, CPU/GPU inference | Not feasible free at usable quality. A static-only demo would be misleading |
+| VesselWatch | Live AIS stream, Kafka, Airflow, Sentinel-1 credentials, GPU YOLOv8 | Not feasible free. No measured results exist to show either |
+| Nexora | Docker host or Compose VM, Postgres+pgvector, Redis, sandbox executor | Render/Vercel free tiers cannot run the full stack; no fake link |
+| Gearbox / AI Pond / others | Managed Postgres, object storage, AWS services | Terraform-defined only; deploying would create billable resources, which is out of scope |
+
+## Corrections made during the audit
+
+- NOVA was labelled "Private repository" on the portfolio. It is public as `nova-compiler`; the link and label were fixed.
+- OpenCS Labs and VesselWatch were only in the archive. Both are now featured; OpenCS leads.
+- The CP snapshot was from 20 Nov. It was refreshed to 11 Dec with per-platform dates.
+- The project count changed from 6 featured + 9 archive to 8 featured + 7 archive (15 project repositories total).
+
+## Claims deliberately not made
+
+- **OpenCS high availability / replication.** The local operations note describes a primary, sync standby and async replica; `DEPLOYMENT_ARCHITECTURE.md` and `FINAL_DEPLOYMENT_REPORT.md` describe a single primary with no replication. The sources conflict, so the portfolio claims only that PostgreSQL was deployed.
+- **OpenCS Pyodide execution.** No Pyodide code exists in the repository.
+- **OpenCS 400 concurrent users.** That is an HLD target, not a load-test result.
+- **QubitX foundation model.** It uses fine-tuned adapters and hosted/local LLMs, not a model trained from scratch.
+- **VesselWatch accuracy or latency.** No quantitative evaluation is published in the repository.
+- **CGPA.** Excluded from the resume.

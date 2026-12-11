@@ -14,6 +14,7 @@ export const nav = [
   { id: 'top', label: 'Home', short: 'Home' },
   { id: 'about', label: 'About', short: 'About' },
   { id: 'work', label: 'Projects', short: 'Projects' },
+  { id: 'systems', label: 'Systems', short: 'Systems' },
   { id: 'skills', label: 'Skills', short: 'Skills' },
   { id: 'cp', label: 'Competitive Programming', short: 'CP' },
   { id: 'education', label: 'Education', short: 'Education' },

@@ -69,14 +69,14 @@ export default function CompetitiveProgramming() {
     <section id="cp" className="relative py-28 md:py-36">
       <div className="wrap">
         <SectionHead
-          no="04"
+          no="05"
           label="Competitive programming"
           title={
             <>
               The problem-solving <span className="serif-i text-silver">log.</span>
             </>
           }
-          sub="Practice that sharpens the fundamentals. The numbers are read from the public profiles, including the dips."
+          sub="754 problems solved across three platforms: Codeforces 488, CodeChef 145, LeetCode 121. Distinct per platform; cross-platform duplicates are not subtracted."
         />
 
         <div className="grid gap-6 lg:grid-cols-12">
@@ -91,7 +91,7 @@ export default function CompetitiveProgramming() {
               <div className="p-4 md:p-6">
                 <RatingCurve />
                 <p className="mt-3 font-mono text-[0.72rem] leading-relaxed text-dim">
-                  <span className="text-indigo">$</span> 47 rated contests. Climbed from 358 to a peak of 1448 (Specialist),
+                  <span className="text-indigo">$</span> 47 rated contests · 488 distinct problems solved. Climbed from 358 to a peak of 1448 (Specialist),
                   then eased back to 1065 over the latest contests. Still practising.
                 </p>
               </div>
@@ -125,7 +125,7 @@ export default function CompetitiveProgramming() {
             ))}
           </div>
         </div>
-        <p className="mt-5 font-mono text-[0.7rem] text-dim">Snapshot taken 20 Nov 2026 from Codeforces API, LeetCode GraphQL and the CodeChef profile page.</p>
+        <p className="mt-5 font-mono text-[0.7rem] text-dim">Snapshot taken 11 Dec 2026 from the Codeforces API, LeetCode GraphQL and the CodeChef profile page. CodeChef rating is a 20 Nov 2026 snapshot; its solved count was confirmed on 11 Dec.</p>
       </div>
     </section>
   )

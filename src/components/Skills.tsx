@@ -8,7 +8,7 @@ const map = [
     title: 'Languages',
     items: [
       ['C++', 'NOVA compiler'],
-      ['Python', 'Nexora, QubitX, research'],
+      ['Python', 'OpenCS, QubitX, research'],
       ['TypeScript / JavaScript', 'Gearbox, web frontends'],
       ['SQL', 'NOVA-SQL, Postgres'],
     ],
@@ -16,8 +16,9 @@ const map = [
   {
     title: 'Backend & tooling',
     items: [
-      ['FastAPI, REST APIs', 'Nexora, QubitX, NOVA'],
-      ['PostgreSQL, Redis', 'Nexora, Gearbox'],
+      ['FastAPI, REST APIs', 'OpenCS, QubitX, NOVA'],
+      ['PostgreSQL, Redis', 'OpenCS, Nexora, Gearbox'],
+      ['nginx, multi-node deploys', 'OpenCS, Nexora'],
       ['Docker, GitHub Actions', 'CI/CD, rollbacks'],
       ['Git, Linux', 'daily'],
       ['Testing', 'pytest, fuzzing, differential tests'],
@@ -28,6 +29,7 @@ const map = [
     items: [
       ['PyTorch, Transformers', 'QubitX, backdoor study'],
       ['NLP', 'retrieval, NLI, NER, text-to-circuit'],
+      ['LLM applications', 'Ollama, RAG, hint guards'],
       ['Training & evaluation', 'baselines and ablations'],
       ['Dataset processing', 'code corpora, poisoned sets'],
     ],
@@ -38,26 +40,37 @@ const map = [
       ['Data structures & algorithms', 'competitive programming'],
       ['Compiler design', 'LR(1), SSA, optimization'],
       ['Operating systems, networks', 'coursework'],
-      ['Distributed-systems patterns', 'outbox, idempotency'],
+      ['Distributed-systems patterns', 'outbox, idempotency, replicas'],
+    ],
+  },
+  {
+    title: 'Working knowledge',
+    items: [
+      ['Kafka, Airflow', 'VesselWatch pipeline (backend scope)'],
+      ['Terraform / AWS', 'Gearbox defined, not deployed'],
+      ['Qiskit, PennyLane, Cirq', 'QubitX circuit execution'],
+      ['Kubernetes manifests', 'OpenCS; deployment ran natively'],
     ],
   },
 ]
+
+const learning = ['LangGraph', 'LangChain', 'MCP', 'multi-agent orchestration', 'agent evaluation', 'advanced RAG', 'Kubernetes operations']
 
 export default function Skills() {
   return (
     <section id="skills" className="relative py-28 md:py-36">
       <div className="wrap">
         <SectionHead
-          no="03"
+          no="04"
           label="Engineering"
           title={
             <>
               A map of what I work with, <span className="serif-i text-silver">and where I used it.</span>
             </>
           }
-          sub="Not a list of badges. Each line points at something I built with it."
+          sub="Not a list of badges. Each line points at something I built with it; the working-knowledge card is marked separately."
         />
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {map.map((g, gi) => (
             <Reveal key={g.title} delay={gi * 0.07}>
               <Tilt className="h-full rounded-2xl" lift={30}>
@@ -76,6 +89,22 @@ export default function Skills() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.12}>
+          <div className="mt-6 rounded-2xl border border-line bg-[#080d1c]/70 p-7 md:p-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="eyebrow text-warm">Learning next · December 2026</p>
+              <span className="font-mono text-[0.68rem] text-dim">planned study, not claimed experience</span>
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.78rem] text-silver" aria-label="Learning roadmap">
+              {learning.map((l) => (<li key={l}>— {l}</li>))}
+            </ul>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-dim">
+              The plan and the interview questions for each item live in the repository&apos;s LEARNING_PLAN.md. They move
+              into the list above only after I have built something with them.
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

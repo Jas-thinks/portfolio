@@ -58,7 +58,7 @@ export default function Work() {
   const [sel, setSel] = useState<Project | null>(null)
   const open: Open = useCallback((p) => setSel(p), [])
   const close = useCallback(() => setSel(null), [])
-  const [nexora, nova, qubitx, backdoor, gearbox, pond] = projects
+  const [opencs, qubitx, vessel, nexora, nova, backdoor, gearbox, pond] = projects
 
   return (
     <section id="work" className="relative py-28 md:py-40">
@@ -71,30 +71,30 @@ export default function Work() {
               Systems I built to <span className="serif-i text-silver">understand systems.</span>
             </>
           }
-          sub="Six deep dives with case studies that include what is not done, then everything else on my GitHub: fifteen projects in all."
+          sub="Eight deep dives with case studies that include what is not done, then seven more on my GitHub: fifteen project repositories in all."
         />
 
-        {/* 01 featured */}
-        <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14" aria-label={nexora.title}>
-          <Reveal className="lg:col-span-7"><Frame p={nexora} className="aspect-[16/10]" /></Reveal>
-          <Reveal delay={0.1} className="lg:col-span-5"><Meta p={nexora} open={open} large /></Reveal>
+        {/* 01 flagship */}
+        <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14" aria-label={opencs.title}>
+          <Reveal className="lg:col-span-7"><Frame p={opencs} className="aspect-[16/10]" /></Reveal>
+          <Reveal delay={0.1} className="lg:col-span-5"><Meta p={opencs} open={open} large /></Reveal>
         </article>
 
         <div className="hairline my-20 md:my-28" />
 
-        {/* 02 reversed, real screenshots */}
-        <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14" aria-label={nova.title}>
+        {/* 02 reversed */}
+        <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14" aria-label={qubitx.title}>
           <Reveal className="lg:order-2 lg:col-span-7">
-            <div className="relative aspect-[16/11]"><Visual kind="nova" /></div>
+            <Frame p={qubitx} className="aspect-[16/11]" />
           </Reveal>
-          <Reveal delay={0.1} className="lg:order-1 lg:col-span-5"><Meta p={nova} open={open} large /></Reveal>
+          <Reveal delay={0.1} className="lg:order-1 lg:col-span-5"><Meta p={qubitx} open={open} large /></Reveal>
         </article>
 
         <div className="hairline my-20 md:my-28" />
 
-        {/* 03 + 04 medium */}
+        {/* 03 + 04 */}
         <div className="grid gap-16 md:grid-cols-2 md:gap-10">
-          {[qubitx, backdoor].map((p) => (
+          {[vessel, nexora].map((p) => (
             <Reveal key={p.id}>
               <article aria-label={p.title} className="flex h-full flex-col gap-8">
                 <Frame p={p} className="aspect-[16/11]" />
@@ -106,7 +106,21 @@ export default function Work() {
 
         <div className="hairline my-20 md:my-28" />
 
-        {/* 05 + 06 compact */}
+        {/* 05 + 06 */}
+        <div className="grid gap-16 md:grid-cols-2 md:gap-10">
+          {[nova, backdoor].map((p) => (
+            <Reveal key={p.id}>
+              <article aria-label={p.title} className="flex h-full flex-col gap-8">
+                <Frame p={p} className="aspect-[16/11]" />
+                <Meta p={p} open={open} />
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="hairline my-20 md:my-28" />
+
+        {/* 07 + 08 compact */}
         <div className="grid gap-12 md:grid-cols-2 md:gap-10">
           {[gearbox, pond].map((p) => (
             <Reveal key={p.id}>
