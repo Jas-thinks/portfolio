@@ -52,7 +52,7 @@ Other profile repositories (NOVA, VesselWatch, Gearbox, AI Pond, BKT, Outlast Me
 
 ## Final validation performed
 
-- Existing `resume.pdf` SHA-256 verified before and after: unchanged.
+- The combined `resume.pdf` was preserved during the original audit; at your later request it was updated with OpenCS Labs and Nexora Live Demo links (NOVA already had one), recompiled, and copied to `public/resume.pdf`.
 - Both new PDFs compile with pdfTeX, one A4 page each, 0 overfull boxes.
 - 20 clickable annotations per PDF (email + 5 header links + 5 projects × GitHub title/footer + 4 Live Demo links); extracted with pypdf.
 - All GitHub, portfolio and CodeChef URLs return HTTP 200. LeetCode and LinkedIn block scripted requests (403/999) but are the exact profile URLs you supplied; Codeforces is intentionally unlinked.
@@ -63,4 +63,4 @@ Other profile repositories (NOVA, VesselWatch, Gearbox, AI Pond, BKT, Outlast Me
 
 OpenCS Labs, Nexora, Interview Prep and the backdoor results viewer were exposed through account-less Cloudflare quick tunnels served from this machine. They were verified in a real browser (Nexora landing page, Interview Prep landing page, Streamlit UniXcoder page showing BLEU-4 16.7612) and the OpenCS demo login was exercised end to end (`student@opencs.local` / `opencs-demo`).
 
-They are linked as **Live Demo** in both resumes and on the portfolio. They remain account-less Cloudflare quick tunnels: no uptime guarantee, they stop when this machine or the tunnel process stops, and they get a new URL on restart. For durable demo links, the same stacks need a VPS or a named Cloudflare tunnel, and Interview Prep can use its existing Render blueprint plus Vercel config. OpenCS Labs is exposed as the app only; its notebook/JupyterHub links still target the local hub origin, so notebook execution is not fully public. QubitX was not exposed: it needs local Ollama models and about 6 GB of free disk, which this machine does not have.
+They are linked as **Live Demo** in all three resumes and on the portfolio. They remain account-less Cloudflare quick tunnels: no uptime guarantee, they stop when this machine or the tunnel process stops, and they get a new URL on restart. For durable demo links, the same stacks need a VPS or a named Cloudflare tunnel, and Interview Prep can use its existing Render blueprint plus Vercel config. OpenCS Labs is exposed as the app only; its notebook/JupyterHub links still target the local hub origin, so notebook execution is not fully public. QubitX was not exposed: it needs local Ollama models and about 6 GB of free disk, which this machine does not have.

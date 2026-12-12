@@ -10,7 +10,7 @@ SDE or AI engineering internships with hands-on FastAPI, PostgreSQL and retrieva
 PROJECTS
 
 OpenCS Labs                                                                                Multi-node teaching platform
-GitHub
+Live Demo | GitHub
 • Deployed a 12-host native topology with nginx, 3 FastAPI replicas, 4 JupyterHub nodes and PostgreSQL 16; wrote a
   local spawner for isolated per-user homes without OS accounts.
 • Implemented content-addressed notebook snapshots, 409-safe autosave and fail-closed sandboxed grading; added a
@@ -28,7 +28,7 @@ Live Demo | GitHub
 • The live deployment runs the native compiler behind a serverless API with compile, execute and step-debug endpoints;
   differential fuzzing agrees across 1,000 programs.
 Nexora                                                                               Distributed backend and AI mentor
-GitHub
+Live Demo | GitHub
 • Architected 3 FastAPI and 2 Next.js replicas behind nginx with PostgreSQL + pgvector, Redis, a DB-backed job
   queue and a sandboxed executor; CI/CD ships GHCR images with a smoke test and rollback.
 • Built a Bayesian knowledge-tracing mastery model and hint-ladder mentor; a sandbox stress tester finds the smallest
