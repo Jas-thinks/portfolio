@@ -41,16 +41,23 @@ Verified project deployments (11 Dec 2026):
 | Proximity API | https://proximity-api-ashy.vercel.app/docs | FastAPI on Vercel; `/health` reports 10,000 locations and `/search` returns ranked IDs |
 | AI Pond | https://pond-public.vercel.app | FastAPI + static frontend; `/health` and the offline `/api/demo` pipeline return 200 |
 | Portfolio | https://jas-thinks.github.io/portfolio/ | GitHub Pages |
+| Nexora | https://toolbox-prove-dealt-disturbed.trycloudflare.com | Live multi-container deployment: nginx, 3 FastAPI and 2 Next.js replicas, Postgres + pgvector, Redis, sandbox executor |
+| Interview Prep Platform | https://imported-overhead-corrections-ranging.trycloudflare.com | React SPA + Express API + MongoDB; quiz bank, judged code workspace and analytics |
+| Backdoor results viewer | https://commentary-coffee-vintage-heel.trycloudflare.com | Read-only Streamlit viewer; the UniXcoder page reports BLEU-4 16.7612 |
+| OpenCS Labs | https://bandwidth-humidity-formed-compaq.trycloudflare.com | FastAPI + JupyterHub teaching platform; sign in with `student@opencs.local` / `opencs-demo` |
 
-OpenCS Labs, QubitX, VesselWatch and Nexora have no public deployment; their case studies state the exact infrastructure each one needs.
+QubitX and VesselWatch have no public deployment; their case studies state the exact infrastructure each one needs. OpenCS Labs, Nexora, Interview Prep and the backdoor results viewer run from a local multi-container host through Cloudflare tunnels.
 
 ## Resume
-The resume is a one-page, ATS-friendly PDF with clickable project and documentation links. It selects OpenCS Labs, QubitX, NOVA, Nexora and VesselWatch, and links the five verified live deployments: NOVA, AI Pond, Proximity API, BKT and Outlast Media. Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
+The resume is a one-page, ATS-friendly PDF with clickable project and documentation links. It selects OpenCS Labs, QubitX, NOVA, Nexora and VesselWatch, with live links on the project entries. Sources and generated artifacts live in `resume/`; the site serves `public/resume.pdf`.
 
 | File | Purpose |
 |---|---|
 | `resume/resume.tex` | single-page LaTeX source |
 | `resume/resume.pdf` | compiled PDF (also copied to `public/resume.pdf`) |
+| `resume/resume_ai.pdf` | AI/LLM engineering variant (one page) |
+| `resume/resume_sde.pdf` | SDE/backend engineering variant (one page) |
+| `resume/resume_audit.md` | repository audit and claim verification for both variants |
 | `resume/resume.docx` | editable Word document (generated with Pandoc) |
 | `resume/resume.txt` | plain-text ATS version (`pdftotext -layout`) |
 

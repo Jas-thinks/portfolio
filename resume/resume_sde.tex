@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Jaswinder Singh - Software Development Engineer Resume},
+  pdfauthor={Jaswinder Singh},
+  pdfsubject={SDE, Backend and Software Engineering}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-0.55em}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.5pt,topsep=1pt,parsep=0pt}
+
+\newcommand{\project}[3]{%
+  \vspace{2pt}%
+  \textbf{\href{#1}{#2}} \hfill #3\\
+}
+\newcommand{\plinks}[1]{{\footnotesize #1}\par}
+\newcommand{\sep}{\ \textbar{}\ }
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Jaswinder Singh}\\[3pt]
+  B.Tech Computer Science and Engineering \sep IIT Bhilai \sep 2023--2027\\
+  {\small
+    \href{mailto:jaswinders@iitbhilai.ac.in}{Email}\sep
+    +91 98551 39699\sep
+    \href{https://jas-thinks.github.io/portfolio/}{Portfolio}\sep
+    \href{https://github.com/Jas-thinks}{GitHub}\sep
+    \href{https://www.linkedin.com/in/jaswinder-singh-968153300/}{LinkedIn}\\
+    Codeforces\sep
+    \href{https://leetcode.com/u/Jas_thinks/}{LeetCode}\sep
+    \href{https://www.codechef.com/users/jasthinks}{CodeChef}
+  }
+\end{center}
+
+\section*{Professional Summary}
+Computer Science undergraduate at IIT Bhilai (2027) building distributed backend systems and tested APIs. Seeking SDE internships with hands-on FastAPI, PostgreSQL, Redis and Linux deployment experience.
+
+\section*{Projects}
+
+\project{https://github.com/Jas-thinks/opencs-labs}{OpenCS Labs}{Multi-node teaching platform}
+\plinks{\href{https://github.com/Jas-thinks/opencs-labs}{GitHub}\sep \href{https://bandwidth-humidity-formed-compaq.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Deployed a 12-node native topology with nginx, four FastAPI replicas, four JupyterHub shards and PostgreSQL 16; wrote a LocalProcessSpawner subclass giving each user an isolated home without OS accounts.
+  \item Implemented content-addressed notebook snapshots (canonical JSON, SHA-256, gzip) with 409-safe optimistic concurrency, plus a DB outbox worker for notifications, autosave pruning and idle cleanup.
+  \item Made grading fail-closed in a network-disabled sandbox with dropped capabilities and CPU/memory/PID limits; 28 pytest modules cover auth, autosave, grading, migrations and security.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/nexora}{Nexora}{Distributed backend and AI mentor}
+\plinks{\href{https://github.com/Jas-thinks/nexora}{GitHub}\sep \href{https://toolbox-prove-dealt-disturbed.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Architected 3 FastAPI and 2 Next.js replicas behind nginx with PostgreSQL 16 + pgvector, Redis and a DB-backed job queue; CI/CD publishes GHCR images with a smoke test and automatic rollback.
+  \item Made background work exactly-once with atomic job claims and Redis-lease or advisory-lock leader election (387 tests); isolated untrusted code in a network-less executor and fixed an output-flood deadlock found by the sandbox tests.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/interview-prep-platform}{Interview Prep Platform}{Full-stack judged platform}
+\plinks{\href{https://github.com/Jas-thinks/interview-prep-platform}{GitHub}\sep \href{https://imported-overhead-corrections-ranging.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Built an Express + MongoDB API with JWT access tokens, rotating httpOnly refresh tokens hashed at rest, rate limiting and server-side answer keys; an async Judge0 queue uses atomic claims so instances grade safely.
+  \item Shipped a 4,375-question bank, SM-2 revision scheduling and a React 19 + Monaco workspace; load-tested cached stats at $\sim$2,800 req/s and the authenticated problems list at $\sim$765 req/s on one machine.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/QubitX}{QubitX}{LLM tutor and evaluation harness}
+\plinks{\href{https://github.com/Jas-thinks/QubitX}{GitHub}}
+\begin{itemize}
+  \item Built a FastAPI + PostgreSQL/pgvector + Redis backend and React UI for a quantum-computing tutor, with a reproducible evaluation harness that regenerates every metric table from the underlying datasets.
+  \item Implemented hybrid dense + full-text retrieval with reciprocal rank fusion and cross-encoder reranking (MRR@10 0.796 on 104 questions) and a cascade router that skips LLM calls on confident inputs.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/lstm-code-backdoor-detection}{Vulnerable Code Analysis using LLMs}{ML experiment pipeline}
+\plinks{\href{https://github.com/Jas-thinks/lstm-code-backdoor-detection}{GitHub}\sep \href{https://commentary-coffee-vintage-heel.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Built a reproducible PyTorch pipeline (hash-disjoint dataset builder, AST-based source transforms, fp16 training with checkpoint selection, evaluation CLI) and an independent audit that recomputed 50 metrics with zero mismatches.
+  \item Added a Streamlit viewer over recorded result artifacts and extended the benchmark to a second model (UniXcoder) with detector effectiveness analysis.
+\end{itemize}
+
+\section*{Technical Skills}
+\begin{itemize}
+  \item \textbf{Languages:} C++17, Python, TypeScript/JavaScript, SQL.
+  \item \textbf{Backend:} FastAPI, Express, REST APIs, PostgreSQL (+pgvector), MongoDB, Redis, nginx, Docker, GitHub Actions, Linux; JWT auth, outbox, idempotency, caching, rate limiting, sandbox isolation.
+  \item \textbf{Systems and Testing:} distributed deployment, load balancing, concurrency control, background job queues, pytest, Jest, load testing.
+  \item \textbf{Frontend:} React 19, Next.js, Vite, Tailwind CSS.
+\end{itemize}
+
+\section*{Education}
+\textbf{Indian Institute of Technology Bhilai} \hfill 2023--2027\\
+B.Tech in Computer Science and Engineering \hfill CGPA: 6.0/10\\
+\textit{Coursework:} Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, Compiler Design, AI, NLP.
+
+\section*{Competitive Programming and Achievements}
+\begin{itemize}
+  \item \textbf{500 problems solved} across coding platforms.
+  \item \textbf{CodeChef:} 145 problems solved, rating 1476. \textbf{LeetCode:} 121 problems solved, contest rating 1446.
+\end{itemize}
+
+\end{document}

@@ -45,7 +45,7 @@ export const projects: Project[] = [
     role: 'Backend and multi-node deployment',
     contribution:
       'Owned the native multi-node deployment, the local JupyterHub spawner, notebook versioning and autosave, rubric grading and analytics.',
-    status: 'Deployed on the IIT Bhilai intranet',
+    status: 'Live demo · campus deployment',
     problem:
       'A class needs up to 600 students working in notebooks without seeing each other files, and teaching staff need a gradeable, auditable record of submitted work that does not depend on a file a student can keep editing.',
     architecture:
@@ -67,10 +67,11 @@ export const projects: Project[] = [
       'The deployment report records EXTERNAL_KERNEL_OK 3.1.1 with pandas on all four Hub nodes.',
       'Grading is fail-closed: a missing sandbox returns an error, never an invented pass.',
     ],
-    demoNote: 'Campus intranet only — the live environment is not publicly reachable. A walkthrough is available on request.',
+    demo: 'https://bandwidth-humidity-formed-compaq.trycloudflare.com',
+    demoNote: 'Live deployment of the app on the Compose stack; sign in with the demo student account.',
     explore: 'Start with HLD.md and docs/deployment/DEPLOYMENT_ARCHITECTURE.md, then docs/ADR/009 and backend/app/integrations/grader.py.',
     honest:
-      'No public demo. Kubernetes/KubeSpawner manifests exist but the verified deployment is native. Pyodide execution was never implemented. The 400-concurrent-user figure is a design target, never a load-test result. Database replication is not claimed.',
+      'The live demo runs the Compose stack; the verified campus deployment is the native 12-node topology. Kubernetes/KubeSpawner manifests exist but the native deployment is the verified one. Pyodide execution was never implemented. The 400-concurrent-user figure is a design target, never a load-test result. Database replication is not claimed.',
   },
   {
     id: 'qubitx',
@@ -178,7 +179,7 @@ export const projects: Project[] = [
     role: 'Distributed backend and AI',
     contribution:
       'Owned the mastery model, daily-challenge holdout, mentor, sandbox executor and stress tester, plus the distributed deployment and CI/CD.',
-    status: 'In active development',
+    status: 'Live demo · in active development',
     problem:
       'Practice platforms show you a list of problems. They rarely tell you which pattern you are weak at, when you are about to forget one, or how to get a hint without spoiling the solution.',
     architecture:
@@ -199,11 +200,12 @@ export const projects: Project[] = [
       'CI/CD publishes GHCR images and the compose stack defines 3 API + 2 web replicas, worker, executor, Postgres, Redis and nginx.',
       'Sandbox output-flood failure reproduced, fixed and covered by tests.',
     ],
-    demoNote: 'No public demo: the production stack needs a VM, Postgres + pgvector and Redis.',
+    demo: 'https://toolbox-prove-dealt-disturbed.trycloudflare.com',
+    demoNote: 'Live deployment of the full stack: nginx, three API replicas, two web replicas, Postgres, Redis and the sandbox executor.',
     explore:
       'Start with docs/architecture/distributed-system.md, then the sandbox security tests in backend/tests.',
     honest:
-      'Not yet deployed to a real VM, and no measured effect on learners yet. Hosted-LLM review quality is unverified: only a local model was tried.',
+      'Runs as a live demo from a multi-container host, not a cloud VM; no measured effect on learners yet. Hosted-LLM review quality is unverified: only a local model was tried.',
   },
   {
     id: 'nova',
@@ -285,7 +287,8 @@ export const projects: Project[] = [
       'CodeT5 attack success: 65.4% → 75.7% → 97.8% at 5% / 10% / 20% poison.',
       'UniXcoder detectors recovered 4.6% (spectral) and 21.6% (OAS Mahalanobis) of triggered inputs.',
     ],
-    demoNote: 'Streamlit viewer exists but is not publicly hosted; results are recorded in the repository.',
+    demo: 'https://commentary-coffee-vintage-heel.trycloudflare.com',
+    demoNote: 'Live read-only results viewer over the recorded CodeT5 and UniXcoder artifacts; no model is retrained.',
     explore: 'results/README.md lists every recorded run, and docs/ holds the protocol and limitations.',
     honest:
       'All results are single-seed on one test set. Detection did not work well, and that is the finding.',
@@ -384,13 +387,14 @@ export type ArchiveItem = {
 export const archive: ArchiveItem[] = [
   {
     title: 'Interview Prep Platform',
-    kind: 'Full-stack web app',
+    kind: 'Full-stack web app · live',
     note: 'Judged multi-language code workspace with hidden tests, SM-2 spaced repetition, XP leaderboard, 4,375-question bank and a DSA visualizer.',
     highlights: [
       'Judge0 executes C++17, Python, Java, JavaScript, C and TypeScript against visible + hidden tests; hidden data never reaches the browser.',
       'SM-2 spaced repetition and placement-readiness scoring with documented weights, backed by a 4,375-question bank across 10 topics.',
     ],
     stack: ['React 19', 'Express', 'MongoDB', 'Judge0', 'Monaco'],
+    demo: 'https://imported-overhead-corrections-ranging.trycloudflare.com',
     repo: 'https://github.com/Jas-thinks/interview-prep-platform',
   },
   {

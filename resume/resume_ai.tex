@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Jaswinder Singh - AI Engineering Resume},
+  pdfauthor={Jaswinder Singh},
+  pdfsubject={AI, ML and LLM Engineering}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-0.55em}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.5pt,topsep=1pt,parsep=0pt}
+
+\newcommand{\project}[3]{%
+  \vspace{3pt}%
+  \textbf{\href{#1}{#2}} \hfill #3\\
+}
+\newcommand{\plinks}[1]{{\footnotesize #1}\par}
+\newcommand{\sep}{\ \textbar{}\ }
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Jaswinder Singh}\\[3pt]
+  B.Tech Computer Science and Engineering \sep IIT Bhilai \sep 2023--2027\\
+  {\small
+    \href{mailto:jaswinders@iitbhilai.ac.in}{Email}\sep
+    +91 98551 39699\sep
+    \href{https://jas-thinks.github.io/portfolio/}{Portfolio}\sep
+    \href{https://github.com/Jas-thinks}{GitHub}\sep
+    \href{https://www.linkedin.com/in/jaswinder-singh-968153300/}{LinkedIn}\\
+    Codeforces\sep
+    \href{https://leetcode.com/u/Jas_thinks/}{LeetCode}\sep
+    \href{https://www.codechef.com/users/jasthinks}{CodeChef}
+  }
+\end{center}
+
+\section*{Professional Summary}
+Computer Science undergraduate at IIT Bhilai (2027) building evaluated LLM and NLP systems: retrieval, parameter-efficient fine-tuning and model evaluation. Seeking AI/ML engineering internships with hands-on PyTorch, RAG and evaluation-harness experience.
+
+\section*{Projects}
+
+\project{https://github.com/Jas-thinks/lstm-code-backdoor-detection}{Vulnerable Code Analysis using LLMs}{PLBART backdoor research}
+\plinks{\href{https://github.com/Jas-thinks/lstm-code-backdoor-detection}{GitHub}\sep \href{https://commentary-coffee-vintage-heel.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Fine-tuned PLBART for Python-to-English summarisation on a hash-disjoint CodeSearchNet split, with AST-based trigger insertion and an AST-checked identifier renamer that produced an identical AST under renaming for 887/887 functions.
+  \item Ran six controlled experiments: the poisoned model reached 100\% triggered attack success (1,000/1,000) at 0.8\% clean false activation, and a 5\% poison share still reached 99.1\% at 0.6\% with the trigger surviving full identifier renaming.
+  \item Extended the benchmark to UniXcoder (95.7\% attack success, clean BLEU-4 16.76) and evaluated Mahalanobis and output-repetition detectors as partial mitigations; an independent audit recomputed 50 metrics with zero mismatches.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/QubitX}{QubitX}{LLM tutor with grounded retrieval}
+\plinks{\href{https://github.com/Jas-thinks/QubitX}{GitHub}}
+\begin{itemize}
+  \item Built hybrid dense + full-text retrieval with reciprocal rank fusion and cross-encoder reranking (MRR@10 0.796, Recall@5 0.873 on 104 questions), with a calibrated out-of-scope decline gate (F1 0.98).
+  \item Added a cascade intent router (macro-F1 0.962 on 80 hand-written messages), T5 and Qwen-LoRA text-to-circuit parsers (0.680/0.660 execution accuracy), NLI faithfulness checks and a reproducible evaluation harness.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/nexora}{Nexora}{Distributed AI mentor}
+\plinks{\href{https://github.com/Jas-thinks/nexora}{GitHub}\sep \href{https://toolbox-prove-dealt-disturbed.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Built a retrieval-augmented mentor over first-party notes using BM25 with metadata boosts, prompt-injection sanitisation, streamed answers and an offline fallback when no model is configured.
+  \item Implemented Bayesian knowledge tracing over problem patterns for daily challenges and revision, with a disclosed holdout against a rating-matched baseline, plus a hint ladder and a sandboxed stress tester.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/interview-prep-platform}{Interview Prep Platform}{LLM interview tutor}
+\plinks{\href{https://github.com/Jas-thinks/interview-prep-platform}{GitHub}\sep \href{https://imported-overhead-corrections-ranging.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Built an LLM tutor over a 4,375-question bank with provider-agnostic model routing, per-user daily quotas, cached responses and SM-2 spaced repetition that feeds missed questions back into review.
+\end{itemize}
+
+\project{https://github.com/Jas-thinks/opencs-labs}{OpenCS Labs}{Sandboxed notebook platform}
+\plinks{\href{https://github.com/Jas-thinks/opencs-labs}{GitHub}\sep \href{https://bandwidth-humidity-formed-compaq.trycloudflare.com}{\textbf{Live Demo}}}
+\begin{itemize}
+  \item Built a 12-node teaching platform with fail-closed sandboxed execution for untrusted notebooks and content-addressed snapshots with 409-safe autosave, the isolation and assessment plumbing behind automated code evaluation.
+\end{itemize}
+
+\section*{Technical Skills}
+\begin{itemize}
+  \item \textbf{Languages:} Python, C++17, TypeScript/JavaScript, SQL.
+  \item \textbf{ML and LLMs:} PyTorch, Hugging Face Transformers, PLBART, T5, DistilBERT, LoRA/PEFT, retrieval-augmented generation (RAG), hybrid retrieval, cross-encoder reranking, NLI, prompt engineering, LLM evaluation, Bayesian knowledge tracing.
+  \item \textbf{Backend:} FastAPI, PostgreSQL (+pgvector), Redis, REST APIs, Docker, nginx, GitHub Actions.
+  \item \textbf{Web and Testing:} React, Next.js, Tailwind CSS; pytest; reproducible evaluation harnesses.
+\end{itemize}
+
+\section*{Education}
+\textbf{Indian Institute of Technology Bhilai} \hfill 2023--2027\\
+B.Tech in Computer Science and Engineering \hfill CGPA: 6.0/10\\
+\textit{Coursework:} Data Structures, Algorithms, Operating Systems, DBMS, Computer Networks, Compiler Design, AI, NLP.
+
+\section*{Competitive Programming and Achievements}
+\begin{itemize}
+  \item \textbf{500 problems solved} across coding platforms.
+  \item \textbf{CodeChef:} 145 problems solved, rating 1476. \textbf{LeetCode:} 121 problems solved, contest rating 1446.
+\end{itemize}
+
+\end{document}
